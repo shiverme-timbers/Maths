@@ -216,3 +216,47 @@
 3. Backreaction normalization convention — structural; the
    convention-independent statement (scaling, order unity at the tested
    point) is separated from the convention-dependent one in RESULTS.md.
+
+## Phase 6 — free exploration (coupled sweep, glide dipole, closure)
+- 6a coupled sweep: mean-field, Schroedinger picture (interaction
+  picture abandoned since M is now dynamical), RK4 h=0.002 over
+  eta in [0, 60], 80 modes, 3+1 measure. Source normal-ordered against
+  the instantaneous adiabatic vacuum via Feynman-Hellmann
+  <sigma_z>_vac = -M/omega, which renders it UV-finite. The conserved
+  E = M'^2/2 + g sum w (<H>+omega) was DERIVED before implementation
+  (three-term cancellation checked analytically) and is the audit.
+- v_c diagnostic initially grabbed the wrong crossing at strong
+  coupling (argmin|M| lands on a trapped oscillation with M'<0, giving
+  complex M_max predictions); fixed to the first upward zero crossing.
+- g grid {0, 3, 5, 10, 30}: g=1 turns around only outside the eta
+  window (M_max ~ 88 predicted) and its large-|M| phases dominate the
+  RK4 error budget, so it was dropped rather than paid for.
+- Moduli-trapping citation verified by web search 2026-07-19
+  (arXiv:hep-th/0403001, JHEP 05 (2004) 030) before being cited.
+- 6b alpha-dipole: design [-1, gamma, gamma*n]; monopole alpha shifts
+  +0.0053 -> +0.0071 under dipole marginalization (expected, correlated
+  parameters); dipole null at dchi2=1.0/3dof.
+- 6c closure: exact noise-free GLS pushforward; realization H(z) from
+  the stored rho_L history on z<3 (covers all SN redshifts, max 2.26);
+  reference is flat LCDM Om=0.334. Overall H0 scale absorbed by the
+  offset column, so no per-realization normalization is needed.
+- The integrator's crunch guard runs before each rho_L update, leaving
+  the final stored row unchecked; survivors one step from crunching
+  today (1 at mu=0.3) are excluded and reported.
+- Conditioning decision: the meaningful test conditions on
+  Omega_L(today) in [0.60, 0.75] FIRST (else the fitter just reports
+  the matter-only mismatch of low-Omega_L realizations, alpha ~ -0.38).
+- Shape-power audit: after removing the best-fit glide, residual model
+  shape is Delta-chi2 median 374 (min 39) in Pantheon+ covariance
+  units, so the 0/96 glide rejection is a LOWER bound on the true
+  rejection.
+
+### Phase 6 audit (three most likely failure modes, cheapest tested)
+1. 6a integrator drift — TESTED via the derived invariant: <= 2.9e-4
+   of the kinetic scale across couplings; exactly 0.0 in the g=0
+   control (which also reproduces the linear sweep to 1e-9).
+2. 6c glide-compression optimism — TESTED: residual shape power
+   Delta-chi2 >= 39 for every conditioned realization; rejection is
+   conservative.
+3. 6c small conditioned samples at mu = 0.1, 1.0 (n = 4, 2) — stated;
+   the headline is pinned exclusively to the n = 96 sample at mu = 0.3.

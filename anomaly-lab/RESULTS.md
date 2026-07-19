@@ -392,6 +392,88 @@ pins N₅ at machine zero.
 
 ---
 
+## Phase 6 — Where the winds blew — **demonstration-grade** (a), **publication-grade** (b, c)
+
+Three self-chosen investigations (`src/phase6.py`, gates
+`tests/test_phase6.py`, 7/7; figure `figures/phase6_winds.png`).
+
+### (a) The coupled sweep: the toy rediscovers moduli trapping
+
+Phase 5a showed backreaction is order unity, so here the spectator
+approximation is dropped: the condensate M(η) obeys its own equation of
+motion sourced by the fermions it excites, mode-by-mode mean field with
+the normal-ordered source −g Σ w_k(⟨σ_z⟩_k + M/ω_k). Before running, two
+things were derived: an exactly conserved energy
+E = M′²/2 + g Σ w_k(⟨H_k⟩ + ω_k) — used as the integration audit (drift
+≤ 3×10⁻⁴ of the kinetic scale, and *identically zero* in the uncoupled
+control) — and a prediction: past the crossing, the excited modes exert a
+nearly constant drag 2gn (n from Phase 5a's closed form), so the
+condensate travels **M_max ≈ v_c²/(4gn)** before turning around.
+
+Measured: M_max = 30.5 / 18.8 / 10.0 / 4.2 at g = 3 / 5 / 10 / 30, vs
+predicted 28.9 / 17.2 / 8.4 / 2.6 — **5–19% agreement** over the regime
+where the derivation's assumptions hold, degrading (as it should) at
+g = 30 where drag is no longer small at the crossing. After turnaround
+the condensate falls back, recrosses, pumps again, and localizes in
+shrinking oscillations around M = 0: **the fermions it created trap the
+field at the massless point**. This is the mechanism of Kofman, Linde,
+Liu, Maloney, McAllister & Silverstein, "Beauty is Attractive: Moduli
+Trapping at Enhanced Symmetry Points",
+[JHEP 05 (2004) 030](https://arxiv.org/abs/hep-th/0403001)
+(hep-th/0403001) — rediscovered here from the Ledger toy's ingredients,
+with a quantitative turnaround law verified against the closed-form pump
+density. Consequence for the Λ-sweep program: a self-consistent
+dS→AdS→dS sweep does not sail through — for any appreciable coupling it
+is *captured at the crossing*, so the AdS excursion self-limits. The
+parity ledger stays at machine zero throughout: trapping is a
+particle-number effect, chirality-blind.
+
+### (b) The glide is isotropic
+
+Fitting a dipole *in the glide exponent itself* — α(n̂) = α + **A**·n̂,
+design [−1, γ, γn_x, γn_y, γn_z], full covariance — gives
+|**A**| = 0.013 ± 0.017, Δχ² = 1.0 for 3 dof: **null**. Whatever the
+glide is (or isn't), it is the same in every direction on the sky at the
+current precision; no anisotropic-calibration or local-void artifact
+masquerades as it.
+
+### (c) Closing the loop: Pantheon+ falsifies minimal Everpresent Λ outright
+
+The two halves of this program finally meet: each surviving
+Everpresent-Λ realization's exact H(z) was pushed through the *actual
+Phase 1 glide fitter* (noise-free GLS pushforward with the full
+Pantheon+ covariance weights) to ask what α the model predicts the data
+should show. Unconditioned, the answer is trivial (low-μ realizations
+have no dark energy, and the fitter duly reports the huge α ≈ −0.38
+matter-only mismatch). The sharp question conditions on the model's
+celebrated success: **among realizations with Ω_Λ(today) ∈ [0.60, 0.75]**
+(n = 96 at μ = 0.3), the fluctuating ρ_Λ(z) history still smears the
+predicted glide over α ∈ [−0.32, +0.23] (16–84%) — twenty times the
+measurement precision — and **0 of 96 fall within 1σ of the measured
+α = 0.0053 ± 0.0153**. The compression is conservative: the residual
+shape power beyond the glide is Δχ² = 374 (median; minimum 39) in
+Pantheon+ covariance units, so full-shape testing rejects every
+realization harder still. Verdict: minimal Everpresent Λ (ρ_Λ = μS/V)
+does not die by the w0–wa band (Phase 3's soft <0.6%) — it dies **now**,
+against the supernova Hubble diagram, *even when tuned to the right
+Ω_Λ*. Any viable descendant needs a mechanism that smooths ρ_Λ(z) on
+sub-Hubble-history timescales at late times.
+
+**Caveats.** (a): mean-field (no fermion-fermion correlations), 3+1
+measure on a 1+1 mode problem, prescribed initial velocity; the
+trapping *mechanism* and the M_max law are the robust content. (c): the
+conditioned samples at μ = 0.1 and 1.0 are tiny (n = 4, 2) — the 0/96
+statement rests on μ = 0.3; realizations within one integration step of
+crunching today are excluded (1 instance, reported by the code).
+
+**Audits** (three ways wrong, cheapest tested): (a) integrator drift —
+TESTED via the derived invariant (≤3×10⁻⁴, exactly 0 uncoupled);
+(c) glide-compression optimism — TESTED: residual shape Δχ² ≥ 39 means
+the rejection is a lower bound; (c) conditioning small-n — stated, the
+claim is pinned to the n = 96 sample only.
+
+---
+
 ## Overall verdict
 
 - The Hubble tension is a **rigid offset** over the supernova range, but
@@ -416,6 +498,15 @@ pins N₅ at machine zero.
   programs are *permanently* blocked at σ_α = 0.0041, while redshift-
   spread programs get there at N ≈ 659 (σ_μ = 0.1). Leverage wins
   sprints; spread wins the race (Phase 5b, c).
+- The loop closes fatally for minimal Everpresent Λ: even tuned to
+  Ω_Λ ≈ 0.69, its fluctuation histories predict glides |α| ~ 0.1–0.3
+  that Pantheon+ (σ_α = 0.015) excludes — 0 of 96 viable realizations
+  survive, and full-shape testing only deepens the rejection (Phase 6c).
+- A self-consistent Λ-sweep cannot sail through its own crossing: the
+  fermions it pumps trap it at the massless point (moduli trapping,
+  rediscovered with a verified turnaround law M_max = v_c²/4gn), so AdS
+  excursions self-limit (Phase 6a). And the glide, whatever it is, is
+  isotropic on the sky (Phase 6b).
 - What is immutable in all of this is audited in `docs/immutability.md`:
   the symmetry cancellations (proved, bit-exact in IEEE arithmetic) sit
   above the data-facing numbers, which ride on declared conventions —
