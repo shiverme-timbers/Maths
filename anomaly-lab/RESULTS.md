@@ -680,6 +680,56 @@ new content, subject to the same prior-art caveats as Phase 8.
 
 ---
 
+## Phase 10 — Light-cone Model 1, solved and reconciled — **proved (lemmas) + demonstration-grade (feedback effects)**
+
+The literature's actual Model 1 (noise driven by the past *light cone*
+4-volume, as in ADGS 2004) implemented and solved
+(`docs/lightcone_model1.md`, `src/phase10.py`, 7/7 gates, figure
+`figures/lightcone_model1.png`). Three exact matter-era lemmas, each
+machine-verified:
+
+1. **V_lc = (3π/55)·t⁴** — the cone-shape integral is exactly 1/660
+   (simulation/formula ratio 1.0045; d ln V/d ln a measured 5.9999 vs 6).
+2. **Exact tracking**: V_lc^(−1/2) ∝ ρ_m — the light-cone Λ is *truly*
+   everpresent, order the ambient density at every epoch (the comoving
+   variant's a^(3/4) catch-up was an artifact of the volume choice). Its
+   envelope consequently redshifts like dark *matter* in the matter era;
+   all dark-energy behavior today is the fluctuation, not the envelope.
+3. **Constant absorbing boundary b = 0.18398/μ** (measured 1.820 vs
+   1.840 at μ = 0.1), so the Weber machinery gives the whole model in
+   closed form: survival = exp[−6λ(b)ln a], conditional vacuum
+   Ω_Λ = x/(x+b) with x from the b-boundary quasi-stationary density
+   D_{ν₁}(x)e^(−x²/4).
+
+Simulation: mortality is exponential as predicted (rate matches to 4%
+at μ = 0.25); at μ = 0.1 the **self-moat feedback** — near-crunch
+universes expand slower, gain more volume, deepen their own boundary —
+suppresses mortality to ~0.55× mean-field and enhances the viable tail
+(Ω_Λ ∈ [0.6, 0.75]) ~15× over the QSD: this model's interesting
+universes are backreaction-selected.
+
+**The reconciliation.** Viable light-cone universes pushed through the
+Phase 1 glide fitter: **pass rate 5.3%** (n = 2614) — versus 0/96 for
+the comoving variant (Phase 6c). The tension with Aspects II's "a small
+fraction of seeds fit SN Ia" dissolves with a mechanism: exact tracking
+keeps survivors' recent ρ_Λ(z) nearly constant, so a few percent of
+viable realizations mimic Λ over the SN range. Their statement is right
+for their volume choice; our falsification was right for ours; the
+volume choice — a modeling decision rarely foregrounded — turns out to
+carry the entire difference. Net census at μ = 0.1: 21.7% of universes
+survive, 6.0% of survivors look like ours, 5.3% of those pass the SN
+shape test — about **7 in 10,000 realizations** are alive, Λ-like, and
+SN-consistent, before any CMB test.
+
+**Audit** (three ways wrong, cheapest tested): (i) singular start — the
+Phase 3 lesson recurred and was caught immediately (V_lc seeded with
+closed-form pre-history moments; without it, everything crashes at
+birth); (ii) mortality-rate feedback vs error — bounded by the μ = 0.25
+agreement (4%) where feedback is weak; (iii) closure history integrity —
+two-pass RNG-identical replay, gated by the pass-rate test.
+
+---
+
 ## Overall verdict
 
 - The Hubble tension is a **rigid offset** over the supernova range, but

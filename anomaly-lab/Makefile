@@ -44,7 +44,10 @@ phase8:
 phase9:
 	$(PY) src/phase9.py
 
-figures: phase1 phase2 phase3 phase4 phase5 phase6 phase7 phase8 phase9
+phase10:
+	$(PY) src/phase10.py
+
+figures: phase1 phase2 phase3 phase4 phase5 phase6 phase7 phase8 phase9 phase10
 
 clean:
 	rm -rf figures/*.png figures/*.csv

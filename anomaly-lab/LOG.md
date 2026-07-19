@@ -360,3 +360,38 @@
 3. Root-finder missing the smallest Weber zero — guarded by scanning
    nu on a fine grid before brentq and by the exact lambda(0) = 1/2 and
    odd-Hermite spectrum checks.
+
+## Phase 10 — light-cone Model 1
+- V_lc computed in O(1) per step by expanding chi^3 into four running
+  moments M_k = int a^3 eta'^k dt'; cancellation in eta^3 M0 - 3 eta^2
+  M1 + 3 eta M2 - M3 loses ~2-3 digits of 16 (harmless, checked against
+  the closed form).
+- Derived before running: I = int u^2 (1-u^{1/3})^3 du = 1/660,
+  V_lc = (3 pi/55) t^4, b = (4/9) sqrt(3 pi/55)/mu = 0.18398/mu.
+- RECURRENCE OF THE PHASE 3 BUG CLASS: first run had V_lc = 0 at
+  A_START (no pre-history) -> first-step rho_L ~ mu/sqrt(dV) killed all
+  200k realizations. Fixed by closed-form moment seeding (M_k =
+  3^k C^{3-k} t^{3+k/3}/(3+k/3)), asserted against L1 at 1e-10. The
+  lesson is now structural: ANY volume-driven noise integrator must be
+  seeded with its analytic pre-history.
+- Radiation omitted; start at a = 2.9e-4. ADGS alpha-to-mu
+  normalization not calibrated; structural comparison only.
+- Mortality: mu=0.25 rate -1.501 vs -6 lambda = -1.447 (4%); mu=0.1
+  rate -0.186 vs -0.343: self-moat feedback (persistent, since b never
+  recedes). Mean-field is an upper bound on mortality at low mu.
+- QSD: KS 0.044 in bulk (n=43k); viability window is tail-dominated and
+  backreaction-enhanced ~15x over QSD (0.060 vs 0.004) — reported as a
+  feature of the model, not hidden as an error.
+- Two-pass history trick for closure memory: identical RNG replay, with
+  history stored only for the viable-survivor columns.
+- Reconciliation recorded: glide pass rate 5.3% (light-cone) vs 0/96
+  (comoving); Phase 6c scope note updated via docs/prior_art.md and
+  docs/lightcone_model1.md.
+
+### Phase 10 audit (three most likely failure modes, cheapest tested)
+1. Singular start — OCCURRED and was caught by zero-survivor output;
+   fixed with analytic seeding, asserted to 1e-10 against L1.
+2. Moment-expansion cancellation — checked against the closed-form
+   V_lc (ratio 1.0045, start-up truncation understood).
+3. Feedback misread as solver error — bounded by the weak-feedback
+   mu=0.25 agreement (4%) and the b_emp = b_th match at mu=0.1.
