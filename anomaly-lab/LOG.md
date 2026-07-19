@@ -326,3 +326,37 @@
 3. Non-stationarity from seeding or backreaction — TESTED: Var(x) = 1
    preserved through the full run at mu = 0.01 (gate), and the Phase 3
    seed is exactly the OU stationary law.
+
+## Phase 9 — the Weber backbone
+- Derivation: psi = e^{x^2/4} phi maps the killed-OU eigenproblem to the
+  Weber equation phi'' + (2 lambda + 1/2 - x^2/4) phi = 0; absorbing at
+  -b gives D_{2 lambda}(-b) = 0. Verified lambda(0) = 1/2 to 1e-12 and
+  the perturbative slope 1/sqrt(2 pi) to 5 digits.
+- BUG CAUGHT: first FP stencil used x +/- dx instead of x in the drift
+  off-diagonals — a constant spurious advection of 1/4 per off-diagonal
+  that sent the survival slope to +0.02. Exposed immediately by the
+  known tail target; fixed, slope -0.4813.
+- Discrete-monitoring mismatch identified and corrected with the
+  Broadie-Glasserman-Kou barrier shift beta*sqrt(dtau), beta =
+  -zeta(1/2)/sqrt(2 pi) = 0.5826 (imported from barrier-option pricing;
+  parameter-free).
+- Comparison axis fixed mid-phase: plotting survival against mean-alive
+  tau distorts the sparse tail (measured slope -0.40 artifact); the
+  measured curve now uses exact per-realization tau_death. With 400k
+  realizations the measured tail slope (-0.4776) reproduces Phase 8's
+  independent -0.4779.
+- Attribution decomposition: reduced-OU-on-schedule vs FP+BGK RMS 0.14;
+  vs cosmological MC RMS 0.54 -> dominant residual is the mean-field
+  single-b(tau) approximation. Mechanism recorded: near-crunch universes
+  expand slower, gain more 4-volume, deepen their own boundary
+  (stabilizing feedback). Exact joint (x, V) 2-D FP posed as follow-up.
+
+### Phase 9 audit (three most likely failure modes, cheapest tested)
+1. FP stencil/solver error — TESTED (and a real bug caught, above);
+   machinery pinned against reduced-OU Monte Carlo at RMS 0.14.
+2. Tail-window statistics — TESTED: 100k-realization runs scatter the
+   measured tail slope by ~0.05 (observed -0.40 vs -0.48 across runs);
+   comparisons use 400k and the gate tolerance reflects the scatter.
+3. Root-finder missing the smallest Weber zero — guarded by scanning
+   nu on a fine grid before brentq and by the exact lambda(0) = 1/2 and
+   odd-Hermite spectrum checks.

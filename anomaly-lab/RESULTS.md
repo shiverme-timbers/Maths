@@ -631,6 +631,55 @@ unit variance of x is preserved through the full integration
 
 ---
 
+## Phase 9 — The Weber backbone — **proved + verified**
+
+The connection hiding under the whole program (`docs/weber_backbone.md`,
+`src/phase9.py`, 5/5 gates, figure `figures/weber_backbone.png`): the
+program's two hemispheres — the *quantum* one (Dirac level crossings,
+Phases 4–6) and the *stochastic* one (the OU vacuum, Phase 8) — are
+asymptotics of **one special function**. Zener's 1932 solution of the
+level crossing is a parabolic cylinder function D_ν at complex index;
+and substituting ψ = e^(x²/4)φ into the killed-OU eigenproblem turns the
+universe's mortality into the *real-index zero locus of the same
+function*:
+
+> **λ(b) = ν₁(b)/2, where D_{ν₁}(−b) = 0.**
+
+Exact consequences, all machine-verified: λ(0) = ½ exactly (the first
+zero of D_ν(0) sits at ν = 1 — Phase 8's mortality exponent read off a
+Gamma function); the shallow-boundary correction **λ(b) = ½ − b/√(2π)**
+(coefficient verified to 5 digits); and the full λ(b) curve from
+`pbdv` root-finding with no asymptotics trusted.
+
+**The zero-parameter actuarial table.** Feeding the empirical boundary
+trajectory b(τ) into the killed Fokker–Planck equation — plus one more
+classical ingredient, the **Broadie–Glasserman–Kou barrier correction**
+(β = −ζ(½)/√(2π) ≈ 0.5826), because the simulation monitors the crunch
+condition discretely, exactly like a discretely-monitored knock-out
+option — predicts the survival curve of 400,000 simulated universes with
+no fitted parameters: measured tail slope −0.4776 vs predicted −0.4613
+(adiabatic Weber hazard −0.4927, asymptote −½), full curve within RMS
+0.40 in log across 3.5 decades of decay. A decomposition audit
+attributes the residual precisely: the reduced OU system matches the
+FP+BGK prediction at RMS 0.14 (machinery sound), and differs from the
+cosmological run at RMS 0.54 — the gap is the **mean-field
+single-boundary approximation**, with an identified mechanism: a
+near-crunch universe expands slower, accumulates more 4-volume, and so
+*deepens its own absorbing boundary* — a stabilizing self-interaction
+between a universe's vacuum and its own mortality. The exact tail
+theorems are untouched (b → 0 late regardless); the exact joint (x, V)
+2-D Fokker–Planck is left cleanly posed as the next step.
+
+**Grade note.** The identities and the tail law are proved; the
+full-curve prediction is demonstration-grade because of the quantified
+mean-field approximation. The imported mathematics (Weber zeros, BGK
+correction from mathematical finance) is classical and used unmodified —
+the *composition* (universe mortality priced as a barrier option on an
+OU underlying, with its hazard given by parabolic-cylinder zeros) is the
+new content, subject to the same prior-art caveats as Phase 8.
+
+---
+
 ## Overall verdict
 
 - The Hubble tension is a **rigid offset** over the supernova range, but
