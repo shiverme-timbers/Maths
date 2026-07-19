@@ -1,0 +1,109 @@
+# LOG — methodological decisions, in order
+
+## Phase 0 — setup
+- Remote Linux container (the analysis is platform-independent Python; the
+  original spec assumed macOS). python3.11 venv; numpy 2.4.6, scipy 1.17.1,
+  matplotlib, pandas, pytest.
+- Raw data NOT committed to git (33 MB covariance). `make data` re-downloads
+  and byte-verifies (DAT 579,283 B; COV 33,284,960 B). Both verified on
+  2026-07-19 from PantheonPlusSH0ES/DataRelease@main.
+- Covariance symmetrized as (C + C^T)/2; measured max asymmetry ~3e-8 mag^2
+  (ASCII truncation), loader hard-fails above 1e-6.
+
+## Phase 1 — reproduce
+- Cuts: IS_CALIBRATOR==0 AND zHD>0.023 -> exactly 1371 SNe (asserted).
+- Model: flat LCDM, Omega_m=0.334 fixed, mu = 5 log10[(1+zHEL)(c/H0)
+  Int_0^zHD dz/E(z)] + 25, distances in Mpc, c=299792.458 km/s.
+  Quadrature: 80-node Gauss-Legendre per SN; doubling nodes changes the
+  integral by <2e-15 (audit check).
+- GLS is fully analytic: H0 enters mu only as -5 log10(H0), so both the
+  constant fit and the (H0, alpha) glide fit are linear in the parameters.
+  Cholesky-whitened least squares, no grids anywhere.
+- Sign convention for the glide design X = [-1, 5 log10(1+zHD)]: the first
+  parameter is then b1 = 5 log10(H0/H0_ref), which makes corr(b1, alpha) =
+  corr(H0, alpha) = +0.82 as in the verified targets.
+- DECISION (interpretation of the verified targets): the target pair
+  H0 = 73.42, sigma_H0 = 0.26 is matched dead-center (73.4228 +/- 0.2572)
+  by the JOINT fit's marginalized H0 — i.e. the z->0-anchored H0 — while
+  the one-parameter constant-offset fit gives the depth-averaged
+  73.350 +/- 0.146. Both are pinned in tests: the 73.42/0.26 gate runs on
+  the joint fit; the constant fit is a characterization test at 73.35/0.146.
+  The sigma ratio is exactly the degeneracy inflation 1/sqrt(1-0.822^2).
+- Redshift-convention robustness scan (constant fit): using zHD instead of
+  zHEL in the (1+z) prefactor shifts H0 by -0.010; using zCMB by -0.021.
+  Negligible vs sigma; convention as specified (zHEL prefactor, zHD in the
+  integral) matches all verified targets.
+- Cumulative-bin ladder: z_max in {0.05, 0.07, 0.10, 0.15, 0.20, 0.30,
+  0.40, 0.60, 0.80, 1.20, 2.30}, chosen to span the sample roughly evenly
+  in coverage; each rung is an independent constant-H0 GLS on the
+  covariance submatrix.
+
+### Phase 1 audit (three most likely failure modes, cheapest tested)
+1. Quadrature error in the distance integral — TESTED (cheapest):
+   80 vs 200 nodes shifts integrals by <2e-15. Ruled out.
+2. Covariance row/column misalignment with the catalog — checked
+   indirectly: diag(cov) correlates with MU_SH0ES_ERR_DIAG^2 (r=0.50; not
+   1.0 because ERR_DIAG folds intrinsic scatter and vpec error with
+   different bookkeeping), and every verified target (including the
+   diag-only variant at 73.25) is reproduced, which requires row-aligned
+   indexing. Residual risk low.
+3. Wrong redshift in the prefactor vs integral — TESTED via the
+   4-convention scan above; shifts are <0.03 km/s/Mpc, conclusions immune.
+
+## Phase 2 — extensions
+- Omega_m profile: alpha refit on a 25-point grid over [0.28, 0.40];
+  mu_ref recomputed exactly at each grid point (no Taylor expansion).
+- Joint (H0, Omega_m, alpha): Omega_m is the only nonlinear parameter, so
+  we profile the analytic 2-parameter GLS over a fine Omega_m grid and read
+  off the minimum and the Delta-chi2=1 interval; the (H0, alpha) covariance
+  at fixed Omega_m comes from the GLS, and the Omega_m degeneracy is
+  reported from the profile curvature.
+- Jackknife: drop one IDSURVEY at a time, refit the joint glide with the
+  full covariance submatrix. "Shift" is quoted in units of the full-sample
+  sigma_alpha = 0.0153; flag > 0.5 sigma.
+- Sky dipole: residuals from the joint glide fit, design
+  X = [1, nx, ny, nz] with n the unit vector from RA/DEC (equatorial ->
+  Cartesian), full-covariance GLS. Direction error propagated from the
+  Cartesian parameter covariance by linearization; amplitude significance
+  also given as Delta-chi2 between dipole and monopole-only models.
+- Fisher forecast: new objects assumed independent (diagonal sigma_mu),
+  added to the existing whitened Fisher matrix of the 1371-SN sample;
+  z-distribution uniform in log(1+z) over [3, 10] (a placement scan is
+  included); solve for N(sigma_mu) reaching marginalized sigma_alpha=0.004.
+
+## Phase 3 — Everpresent Lambda
+- Units: 8*pi*G/3 = 1, a_today = 1, H_today(LCDM ref) = 1. Matter fixed:
+  rho_m = Om0 * a^-3 with Om0 = 0.334 (same as Phase 1/2).
+- State: ln a from ln(1e-3) to 0, fixed step dlna = 2e-3 (3454 steps).
+  4-volume V(t) = integral of a^3 dt (comoving 4-volume per unit comoving
+  3-volume; overall normalization is absorbed into mu). S random walk with
+  dS = xi sqrt(dV), xi ~ N(0,1) per step; rho_L = mu_amp * S / V.
+- Seeded at V=0: S=0; rho_L defined 0 until V>0 (first step).
+- Collapse guard: if rho_m + rho_L <= 0 the realization is flagged
+  "crunch" and excluded from w_eff statistics (counted and reported).
+- w_eff(z) = -1 - (1/3) dln|rho_L|/dln a, computed by centered finite
+  difference in ln a; undefined within 3 steps of a sign flip of rho_L
+  (masked). (w0, wa) per realization: least-squares fit of w_eff(a) =
+  w0 + wa(1-a) over z in [0, 3] on unmasked points (>=50% coverage
+  required, else excluded from the DESI-band statistic).
+- DESI band: w0 = -0.75 +/- 0.10, wa = -0.86 +/- 0.40 (the representative
+  band from the task spec; treated as a 1-sigma box). "Threading" = both
+  parameters inside their 1-sigma intervals simultaneously. Network fetch
+  of the DESI DR2 paper was not attempted from this container; the spec
+  band is used and labeled as such in RESULTS.md — no citation is invented.
+- 1000 realizations per mu_amp on a log grid mu_amp in {0.01 ... 3}.
+
+## Phase 4 — curved 1+1 Ledger prototype
+- Conformal reduction: 1+1 FRW ds^2 = a(eta)^2(-deta^2+dx^2); massless
+  Dirac is conformally invariant, the mass term picks up a(eta):
+  effective mass m_eff(eta) = a(eta) m0. The Lambda-sweep dS->AdS->dS is
+  modeled as m_eff(eta) crossing zero (sign sweep), the direct analog of
+  the flat-space Ledger toy's vacuum sign-flip.
+- Lattice: staggered/Wilson-free naive 1+1 Dirac in momentum space per
+  mode k (translation invariance retained), two-level Landau-Zener
+  structure per k at each crossing; parity pairing k <-> -k enforced
+  exactly, so the parity-even ledger cancellation is testable to machine
+  precision, as in the flat toy.
+- Parity violation quantified by a k-odd Wilson-like term delta*sin(k)
+  added to the mass channel; transfer per crossing measured against the
+  Landau-Zener prediction P = exp(-pi m_perp^2 / v).

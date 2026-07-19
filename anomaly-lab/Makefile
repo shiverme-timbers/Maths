@@ -1,0 +1,35 @@
+PY = .venv/bin/python
+
+.PHONY: all data test figures phase1 phase2 phase3 phase4 clean
+
+all: test figures
+
+data:
+	mkdir -p data
+	curl -sSL --retry 3 -o data/PantheonPlusSH0ES.dat \
+	  "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/main/Pantheon%2B_Data/4_DISTANCES_AND_COVAR/Pantheon%2BSH0ES.dat"
+	curl -sSL --retry 3 -o data/PantheonPlusSH0ES_STATSYS.cov \
+	  "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/main/Pantheon%2B_Data/4_DISTANCES_AND_COVAR/Pantheon%2BSH0ES_STAT%2BSYS.cov"
+	@test $$(wc -c < data/PantheonPlusSH0ES.dat) -eq 579283 || (echo "DAT byte count mismatch" && exit 1)
+	@test $$(wc -c < data/PantheonPlusSH0ES_STATSYS.cov) -eq 33284960 || (echo "COV byte count mismatch" && exit 1)
+	@echo "data verified"
+
+test:
+	$(PY) -m pytest tests/ -q
+
+phase1:
+	$(PY) src/phase1.py
+
+phase2:
+	$(PY) src/phase2.py
+
+phase3:
+	$(PY) src/phase3.py
+
+phase4:
+	$(PY) src/phase4_curved_ledger.py
+
+figures: phase1 phase2 phase3 phase4
+
+clean:
+	rm -rf figures/*.png figures/*.csv
