@@ -260,3 +260,36 @@
    conservative.
 3. 6c small conditioned samples at mu = 0.1, 1.0 (n = 4, 2) — stated;
    the headline is pinned exclusively to the n = 96 sample at mu = 0.3.
+
+## Phase 7 — the volume exponent
+- Family rho_L = A V^-p, A fixed by Omega_L(1) = 1 - Om via fixed-point
+  iteration (6 sweeps; V depends on A only through H, converges to
+  <1e-12). Flatness maintained by construction; H0 profiled analytically
+  in the GLS, so only the SHAPE of the distance-redshift relation is
+  fit.
+- p-grid [-0.10, 0.60] x 141 (widened to [-0.35, 0.60] for the Om
+  robustness scans after the Om=0.40 minimum fell off the narrow grid).
+- BUG CAUGHT AND FIXED: the lna grid overshoots a=1 by one step, so the
+  cumulative distance integral started at z = -2e-4 instead of 0. This
+  added a constant to I(z) worth ~1% at z=0.023 (0.017 mag) and ~nothing
+  at high z — i.e., a fake glide-shaped tilt. Exposed by the chi2(p=0)
+  == Phase-1-constant-fit regression gate (1211.8 vs 1209.8); fixed by
+  anchoring I at exactly z=0. p_hat moved -0.044 -> -0.009. Lesson
+  logged: EVERY new distance pipeline must reproduce a known chi2 before
+  its numbers are believed.
+- Smoothed stochastic variant: exponential memory in lna with timescale
+  f_s e-folds; equilibrium initialization rho_s(t0) = rho_inst(t0).
+  Tracking-stability bound derived analytically: quasi-static solution
+  rho_s ~ rho_i / (1 - (9/4) f_s) requires f_s < 4/9 in the matter era;
+  beyond it the memory term decays as a^(-1/f_s), slower than matter,
+  and Omega_L -> 1 (confirmed numerically: median 1.000 at f_s = 2).
+- Sign conventions: p > 0 means Lambda decays as V grows; w_eff = -1 +
+  (p/3) dlnV/dlna, identity verified to 2e-13 (test-gated).
+
+### Phase 7 audit (three most likely failure modes, cheapest tested)
+1. Distance-pipeline bias — TESTED (and a real bug found): chi2(p=0)
+   must equal the Phase 1 constant-offset chi2; gate now permanent.
+2. w_eff/background inconsistency — TESTED: exact identity to 2e-13.
+3. Omega_m degeneracy sold as a measurement — handled by reporting
+   p_hat(Om) explicitly (+0.087 / -0.009 / -0.16 at 0.28 / 0.334 /
+   0.40) and pinning only the Om-stable exclusion (>15 sigma) in tests.

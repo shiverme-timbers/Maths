@@ -474,6 +474,78 @@ claim is pinned to the n = 96 sample only.
 
 ---
 
+## Phase 7 — Measuring d ln Λ / d ln V with supernovae — **publication-grade**
+
+**Plain language.** Everything the program learned about Everpresent Λ
+condenses into one question: *how much is the vacuum energy allowed to
+know about the 4-volume of the universe?* We built the one-parameter
+family
+
+    ρ_Λ(a) = A · V(a)^(−p),   V = 4-volume,   A fixed so Ω_Λ(today) = 1−Ω_m
+
+which interpolates continuously from ΛCDM (p = 0, Λ constant) to the
+causal-set Everpresent scaling (p = ½, Λ ~ 1/√V), solved
+self-consistently (V feeds H feeds ρ_Λ feeds V). Every member has the
+*right amount* of dark energy today by construction — the supernovae
+judge only the shape. The exact identity w_eff = −1 + (p/3) d ln V/d ln a
+(verified in code to 2×10⁻¹³) makes the physics transparent: d ln V/d ln a
+runs from 4.5 (matter era) to 3 (Λ era), so p = ½ is a w ≈ −0.25 → −0.5
+fluid — and this *is* the secular drift that Phase 3's stochastic runs
+showed as their median w0. The measurement (full 1371×1371 covariance,
+H0 profiled analytically; `figures/volume_exponent.csv`, `.png`):
+
+> **p = −0.009 ± 0.039** (Ω_m = 0.334 fixed)
+>
+> **Λ ~ V^(−1/2) is excluded at 17.2σ** (Δχ² = 295)
+
+The vacuum is allowed to know about the 4-volume at most at the
+few-percent-per-e-fold level. Robustness: p̂ drifts with the assumed Ω_m
+(+0.087 at 0.28, −0.16 at 0.40 — the same degeneracy that afflicts α,
+reported with the same honesty), but the exclusion of p = ½ does not:
+16.2σ–18.2σ across the entire range. An independent cross-check agrees:
+pushing the deterministic p = ½ curve through the Phase 1 glide fitter
+gives α_pred = −0.255, i.e. ~17σ from the measured glide by a completely
+different route.
+
+**Why no smoothing can rescue the stochastic model** (the question left
+open by Phase 6c) — two-sided closure:
+- *Below* the memory scale f_s ≈ 4/9 e-fold: smoothing removes jitter
+  but converges the prediction onto the deterministic drift. Sweeping
+  f_s = 0.1 → 0.4, the α_pred median marches −0.05 → −0.16 → −0.18 →
+  −0.23 (toward the drift's −0.255) while the Phase 6c pass rate stays
+  at 1–4%.
+- *Above* it: a memory relaxing over f_s e-folds can only track a source
+  decaying at rate |d ln ρ/d ln a| = 9/4 if **f_s < 4/9** (quasi-static
+  stability, derived analytically). Past the bound, the vacuum's memory
+  of enormous early-universe fluctuations outlives matter dilution and
+  Ω_Λ → 1 unconditionally (measured: median Ω_Λ = 1.000 at f_s = 2, zero
+  realizations in the viable window). The tracking property that made
+  the model attractive is *itself* what forbids saving it by smoothing.
+
+**Verdict of the arc:** the model's defining feature — Λ tied to
+1/√(4-volume) — is not a corner-case casualty; it is *the measured
+quantity*, and the data put it 17σ away. Any survivor must decouple the
+late-time Λ from the volume scaling almost entirely (p ≲ 0.07 at 2σ).
+
+**Caveats.** Ω_m fixed per fit (degeneracy quantified above); SN-only
+(BAO/CMB would tighten the p constraint dramatically and break the Ω_m
+degeneracy — the natural next measurement); the p-family is the
+deterministic envelope, with stochasticity handled separately via the
+smoothing sweep.
+
+**Audit** (three ways wrong, cheapest tested): (i) background-solver
+error — TESTED: the w_eff identity holds to 2×10⁻¹³ and the p = 0 member
+reproduces Phase 1's constant-fit χ² = 1209.8 (regression-gated);
+(ii) low-z anchoring — a real bug was CAUGHT here: the ln a grid
+overshoots a = 1 by one step, silently starting the distance integral at
+z = −2×10⁻⁴ and tilting low-z distances by up to 0.017 mag (a fake
+glide); fixed by anchoring at exactly z = 0, which moved p̂ from −0.044
+to −0.009 — the χ²(p=0) gate is what exposed it; (iii) fixed-point
+convergence of the A normalization — 6 sweeps, changes below 10⁻¹² by
+inspection of successive iterates.
+
+---
+
 ## Overall verdict
 
 - The Hubble tension is a **rigid offset** over the supernova range, but
@@ -507,6 +579,11 @@ claim is pinned to the n = 96 sample only.
   rediscovered with a verified turnaround law M_max = v_c²/4gn), so AdS
   excursions self-limit (Phase 6a). And the glide, whatever it is, is
   isotropic on the sky (Phase 6b).
+- The arc terminates in a measurement: Pantheon+ determines the volume
+  exponent d ln Λ/d ln V = −p with **p = −0.009 ± 0.039** — ΛCDM to
+  0.2σ, the Everpresent value p = ½ dead at 17σ, robustly across Ω_m,
+  and with no smoothing loophole on either side of the f_s = 4/9
+  tracking bound (Phase 7).
 - What is immutable in all of this is audited in `docs/immutability.md`:
   the symmetry cancellations (proved, bit-exact in IEEE arithmetic) sit
   above the data-facing numbers, which ride on declared conventions —
