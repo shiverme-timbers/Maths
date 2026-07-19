@@ -176,3 +176,43 @@
 3. Eigenvector/projection convention error — one instance actually
    occurred and was caught by the flat LZ gate (see BUG above); the gate
    is now a permanent test.
+
+## Phase 5 — paying the debts (3+1 sum, calibration Fisher, optimal design)
+- 3+1 mode sum: continuum dispersion Delta = k (not lattice sin k), modes
+  on [0.02, 3.0], 80-point trapezoid; k_max chosen where P < 1e-6, tail
+  bounded analytically at 3e-6 of the integral.
+- Closed forms derived before running: single crossing
+  n = v^{3/2}/(8 pi^3) per dof from int k^2 e^{-pi k^2/v} dk / (2 pi^2);
+  double crossing phase-averaged <P2> = 2P(1-P) gives
+  n = (v^{3/2}/4 pi^3)(1 - 2^{-3/2}). Numerics: 1.0002 and 1.046 of the
+  forms respectively — the 4.6% excess is coherent Stueckelberg
+  interference, resolved by the integrator, and reported as physics.
+- Backreaction ratio uses rho_pumped = m0*n (late-time quanta
+  non-relativistic) and rho_drive = M'(eta_c)^2/2 with unit-normalized
+  condensate; the ratio's absolute value is convention-dependent, its
+  sqrt(m0 tau) scaling is not. Stated as such.
+- Calibration Fisher: third parameter c (shared anchor offset) with
+  Gaussian prior sigma_cal; population design moments for anchors
+  uniform in log(1+z) on [3, 10] (checked against an explicit random
+  45-draw: 0.5% agreement). sigma_cal = 0 exactly reproduces the Phase
+  2d N = 45.
+- Single-z floor computed with N/sigma^2 = 1e12 (numerically infinite);
+  floor at sigma_cal = 0.02, z* = 10 is 0.00411 > target 0.004 — the
+  blocking statement is robust to the 3e-4 test tolerance.
+- alpha-information density: profiled information
+  I = F_aa - F_ab^2/F_bb per z_max cut, full covariance submatrices.
+- docs/immutability.md: layer audit; the parity-ledger bit-exactness
+  argument relies on rounding symmetry fl(-x op -y) = -fl(x op y) for
+  round-to-nearest-even, which holds because IEEE-754 rounding is
+  symmetric about zero; the residual -9e-16 in N5 is final-reduction
+  summation order, not pairwise error.
+- Executable immutability: test_h0ref_invariance (GLS H0 identical to
+  <1e-9 for H0_ref in {60, 70, 85}).
+
+### Phase 5 audit (three most likely failure modes, cheapest tested)
+1. Mode-sum truncation — TESTED (cheapest): analytic tail 3.2e-6.
+2. Population-moment approximation for anchors — TESTED: explicit
+   finite draw agrees to 0.5%.
+3. Backreaction normalization convention — structural; the
+   convention-independent statement (scaling, order unity at the tested
+   point) is separated from the convention-dependent one in RESULTS.md.

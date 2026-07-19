@@ -304,6 +304,94 @@ control), which is precisely why the flat control gate exists.
 
 ---
 
+## Phase 5 — Paying the debts — **demonstration-grade** (a), **publication-grade methodology** (b, c)
+
+**Plain language.** Three debts were left open: the design doc's 3+1
+computation was designed but not run; the Fisher forecast's independence
+assumption was flagged as load-bearing but not tested; and "supernovae
+cover 17% of the lever arm" was asserted, not measured. All three are
+paid here (`src/phase5.py`, gates `tests/test_phase5.py`, 6/6), plus one
+piece of invited free-range mathematics: `docs/immutability.md`, an audit
+of *which results in this repository could never change and why* —
+including a proof that the parity-ledger cancellation survives the
+passage from real numbers to floating-point arithmetic bit-exactly.
+
+### (a) The 3+1 mode sum, run
+
+Summing the per-mode transfer over the 3+1 phase space (measure
+k²dk/2π²) gives a **regulator-free closed form** for the number density
+of quanta pumped by one vacuum crossing:
+
+    n = v^{3/2} / (8π³)   per fermion degree of freedom,  v = a(η_c)|M′(η_c)|
+
+verified against the exact mode-by-mode evolution to **0.02%** (and the
+truncation tail bounded at 3×10⁻⁶). The full dS→AdS→dS double sweep
+pumps 4.6% *more* than the Stückelberg phase-average 2P(1−P) prediction —
+that excess is coherent interference, resolved, not error. Unlike the
+truncated-sea winding of the flat toy, this number needs no regulator:
+the LZ exponential is its own ultraviolet cutoff. The parity ledger
+stays at machine zero through all of it — the sweep pumps *particles*,
+never *chirality*.
+
+**The backreaction answer the design doc asked for:** pumped energy over
+condensate kinetic energy at the crossing is **0.29** at (m0=50, τ=25) —
+order unity, *not* spectator-level. Scaling: ρ_pumped/ρ_drive ~
+m0·v^{3/2}/(4π³·v²/2) ∝ √(m0 τ), so *slower* sweeps backreact *more*
+(each quantum costs m0 while the drive energy falls as 1/τ²). Any honest
+3+1 Λ-sweep cosmology must therefore solve the coupled system; a
+prescribed background is only consistent for fast, weak sweeps. (Units
+schematic — the condensate normalization is a modeling choice; the
+scaling in m0τ is not.)
+
+### (b) The correlated-calibration debt
+
+Adding a shared calibration offset c ~ N(0, σ_cal) common to all new
+high-z anchors (the systematic the Phase 2d Fisher could not see):
+
+| σ_cal (mag) | N needed (σ_μ=0.1, spread anchors) | σ_α floor as N→∞ |
+|---|---|---|
+| 0 | 45 | none |
+| 0.005 | 51 | none |
+| 0.01 | 78 | none |
+| 0.02 | **659** | none |
+| 0.05 | 1304 | none |
+
+Two regimes, sharply different:
+- **Anchors spread over z = 3–10:** no hard floor ever — α can be read
+  off the *internal* slope of the anchors, with the shared offset
+  absorbed. But the price is steep: at σ_cal = 0.02 the program grows
+  from 45 to 659 objects (~15×), because the internal lever arm
+  (σ_g ≈ 0.6 mag) replaces the anchor-to-SN lever (~3.6 mag).
+- **All anchors at one redshift:** σ_α floors at 0.0023 / **0.0041** /
+  0.0086 for σ_cal = 0.01 / 0.02 / 0.05 — at the plausible σ_cal = 0.02,
+  *permanently above* the 0.004 target. **No number of objects rescues a
+  single-redshift design from its own calibration.**
+
+### (c) Optimal design, and the flip
+
+Without the nuisance, classical c-optimality holds: pile everything as
+deep as possible (all-at-z=10 beats every spread design at every N —
+0.00316 vs 0.00398 at N=45). With σ_cal = 0.02 the ranking *inverts as N
+grows*: deep placement still wins small programs (N ≲ 200, where
+statistics dominate), but crosses its floor near N ≈ 400–700 while the
+spread design sails through the target at N = 659. **Leverage wins
+sprints; spread wins the race.** A survey designer must know which
+program they are building. (Figure `figures/phase5_design.png`.)
+
+**The 17% assertion, finally measured** (`figures/alpha_information.csv`):
+the profiled Fisher information for α in Pantheon+ itself is brutally
+top-heavy — z ≤ 0.15 holds **2.8%** of it, z ≤ 0.3 holds 20%, half sits
+above z ≈ 0.5, and the 30 SNe above z = 0.8 carry ~21%. The glide
+question was always about the deep end of the sample.
+
+**Audits:** truncation tail 3×10⁻⁶ (analytic bound); population-moment
+approximation vs explicit 45-anchor draw: 0.00604 vs 0.00607 (0.5%);
+the immutability claims are executable — `test_h0ref_invariance` pins
+reference-independence of the GLS H0 at 10⁻⁹ and the parity ledger gate
+pins N₅ at machine zero.
+
+---
+
 ## Overall verdict
 
 - The Hubble tension is a **rigid offset** over the supernova range, but
@@ -320,3 +408,15 @@ control), which is precisely why the flat control gate exists.
   the Dirac sea: it cannot. The parity ledger balances to machine zero on
   curved backgrounds; asymmetry costs explicit parity violation *and* a
   rate gradient, and we measured the price: N₅ ≈ −0.03 δ (Phase 4).
+- The sweep does pump *particles* — n = v^{3/2}/8π³ per dof, regulator-
+  free — and backreacts at order unity, so prescribed-background sweep
+  cosmologies are only self-consistent when fast and weak (Phase 5a).
+- The race is winnable but the design matters more than the statistics:
+  at a realistic 0.02 mag shared calibration, single-redshift anchor
+  programs are *permanently* blocked at σ_α = 0.0041, while redshift-
+  spread programs get there at N ≈ 659 (σ_μ = 0.1). Leverage wins
+  sprints; spread wins the race (Phase 5b, c).
+- What is immutable in all of this is audited in `docs/immutability.md`:
+  the symmetry cancellations (proved, bit-exact in IEEE arithmetic) sit
+  above the data-facing numbers, which ride on declared conventions —
+  an inversion of the customary hierarchy worth keeping in view.

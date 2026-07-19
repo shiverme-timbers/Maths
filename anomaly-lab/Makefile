@@ -29,7 +29,10 @@ phase3:
 phase4:
 	$(PY) src/phase4_curved_ledger.py
 
-figures: phase1 phase2 phase3 phase4
+phase5:
+	$(PY) src/phase5.py
+
+figures: phase1 phase2 phase3 phase4 phase5
 
 clean:
 	rm -rf figures/*.png figures/*.csv
