@@ -71,6 +71,28 @@
   z-distribution uniform in log(1+z) over [3, 10] (a placement scan is
   included); solve for N(sigma_mu) reaching marginalized sigma_alpha=0.004.
 
+### Phase 2 findings recorded
+- chi2(Omega_m) span over [0.28, 0.40] is 0.26 -> joint fit reported as
+  "unconstrained" rather than quoting a sham edge minimum + curvature.
+- Jackknife flags: IDSURVEY 10 (+0.70 sigma) and IDSURVEY 100 (-0.62
+  sigma with only 16 SNe). Codes reported without names: the catalog has
+  no survey-name column and we do not guess mappings.
+- Dipole reported in equatorial coordinates (the frame of the RA/DEC
+  columns); Delta-chi2=2.3/3dof, null.
+
+### Phase 2 audit (three most likely failure modes, cheapest tested)
+1. RA/DEC -> unit vector convention error in the dipole — TESTED
+   (cheapest): synthetic 0.05 mag dipole at (RA 200, DEC -30) injected
+   into MU_SH0ES and recovered to 4 decimals in amplitude and direction;
+   coordinate ranges verified from the file (RA [0.9, 359.9], DEC
+   [-62.7, 84.7]). Ruled out.
+2. Jackknife covariance submatrix misindexing — same np.ix_ path already
+   validated by Phase 1's verified-target reproduction; additionally the
+   20 jackknife n_dropped sum to exactly 1371 (tested).
+3. Fisher forecast optimism (independence + shared-offset assumptions) —
+   structural, not testable from this data; stated prominently in
+   RESULTS.md and the forecast is graded demonstration-grade.
+
 ## Phase 3 — Everpresent Lambda
 - Units: 8*pi*G/3 = 1, a_today = 1, H_today(LCDM ref) = 1. Matter fixed:
   rho_m = Om0 * a^-3 with Om0 = 0.334 (same as Phase 1/2).

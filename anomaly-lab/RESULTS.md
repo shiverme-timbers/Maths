@@ -62,7 +62,105 @@ H0 by <0.03, immune).
 
 ---
 
-## Phase 2 — Glide vs offset, extended — *(in progress)*
+## Phase 2 — Glide vs offset, extended — **publication-grade** (a–c), **demonstration-grade** (d)
+
+### (a) Ω_m profile and the joint (H0, Ω_m, α) fit
+
+**Plain language.** Phase 1 held the matter density Ω_m fixed at 0.334.
+Here we redid the glide fit at 121 values of Ω_m across [0.28, 0.40] and
+asked two questions: does the conclusion change, and can the supernovae
+determine Ω_m and α at the same time?
+
+**Result: the data cannot tell Ω_m and α apart.** χ² varies by only
+**0.26** across the entire Ω_m range (Δχ²=1 would be the usual 1σ
+threshold), so the joint three-parameter fit has no interior minimum —
+Ω_m is unconstrained within [0.28, 0.40] once the glide is allowed. The
+degeneracy is a clean ridge: **α(Ω_m) ≈ 0.0053 + 0.81·(Ω_m − 0.334)**,
+running from α = −0.041 at Ω_m=0.28 to α = +0.057 at Ω_m=0.40, with
+σ_α = 0.0153 unchanged (the design matrix doesn't depend on Ω_m). H0
+barely moves (dH0/dΩ_m ≈ 0.13).
+
+**Is the headline conclusion robust?** The *non-exclusion of the
+reconciling glide* is robust — indeed strengthened: with Ω_m free, α is
+even less determined. The fitted α equals the reconciling value 0.0122 at
+Ω_m = 0.343, and stays within 1σ of it for Ω_m ∈ [0.324, 0.362] — a range
+containing essentially every current external Ω_m determination. Only if
+one fixed Ω_m ≤ ~0.30 from outside would the reconciling glide begin to be
+disfavored (≥2σ at Ω_m=0.29). Honest summary: **the SN Hubble diagram
+alone cannot referee the glide-vs-offset race at the required level; the
+verdict is hostage to the externally assumed Ω_m.**
+(Figure `figures/omegam_profile.png`, table `figures/omegam_profile.csv`.)
+
+### (b) Jackknife by survey
+
+Dropping each of the 20 surveys (IDSURVEY codes; the catalog carries no
+name column and we do not guess names) and refitting α, in units of the
+full-sample σ_α = 0.0153:
+
+| dropped | N SNe | α after drop | Δα/σ_α |
+|---|---|---|---|
+| IDSURVEY 10 | 203 | +0.0159 | **+0.70 (flagged)** |
+| IDSURVEY 100 | 16 | −0.0043 | **−0.62 (flagged)** |
+| IDSURVEY 4 | 160 | −0.0007 | −0.39 |
+| IDSURVEY 150 | 140 | −0.0005 | −0.38 |
+| IDSURVEY 15 | 269 | +0.0003 | −0.33 |
+| (15 others) | | | all \|Δα/σ_α\| < 0.16 |
+
+Two surveys move α past the 0.5σ flag: dropping IDSURVEY 10 (203 SNe)
+pulls α *up* by 0.70σ, and dropping IDSURVEY 100 (only 16 SNe) pulls it
+*down* by 0.62σ — a lot of leverage for 16 objects, worth attention.
+Neither shift changes any conclusion (α stays consistent with both 0 and
+0.0122 in every jackknife), and sub-σ excursions when removing 15% of a
+sample are statistically unremarkable — but these two are where a
+systematics hunt should start. Full table: `figures/jackknife_alpha.csv`.
+
+### (c) Sky dipole in the residuals
+
+With the monopole (H0) and glide marginalized, full covariance, the
+residual dipole is **|d| = 0.019 ± 0.013 mag** toward
+RA = 49° ± 46°, DEC = +62° ± 19° (equatorial). Model comparison:
+Δχ² = 2.3 for 3 extra parameters — **consistent with zero** (a ~1σ
+fluctuation). Machinery validated by exact recovery of a synthetic
+injected dipole (0.0500 mag @ (200°, −30°) recovered to 4 decimals).
+Interpretation is deliberately cautious: zHD already contains
+peculiar-velocity corrections, so any residual dipole would measure the
+*error* of those corrections, not a bulk flow; we find no evidence for
+either. A 0.019 mag dipole corresponds to Δ H0/H0 ≈ 0.9% pole-to-pole —
+anisotropy cannot rescue or produce the Hubble tension in this sample.
+
+### (d) Fisher forecast: what would settle the race — **demonstration-grade**
+
+The reconciling glide (α = 0.0122) predicts that a *distance-anchor
+experiment at high redshift should infer a lower H0*: **71.99 at z=4 and
+71.30 at z=10** (vs 73.4 from a rigid offset). To separate these at ~3σ
+requires σ_α = 0.004. Adding N independent distance anchors uniform in
+log(1+z) over z ∈ [3, 10] to the existing 1371-SN Fisher matrix:
+
+| per-object σ_μ (mag) | N needed for σ_α = 0.004 |
+|---|---|
+| 0.05 | **12** |
+| 0.10 | 45 |
+| 0.15 | 101 |
+| 0.20 | 179 |
+| 0.30 | 402 |
+
+The striking smallness of these numbers is the log-lever arm: one object
+at z ≈ 6.5 sits ~4 mag of 5log10(1+z) away from the SN sample's mean, so
+each contributes σ_α ≈ σ_μ/4 on its own. A dozen gravitational-wave
+standard sirens at σ_μ ≈ 0.05 (optimistic lensing-limited precision), or
+~100 objects at 0.15 mag (quasar/GRB-like calibration quality if it can
+be trusted), would settle the question. (Figure
+`figures/fisher_forecast.png`.)
+
+**Caveats (why demonstration-grade):** assumes new anchors are
+independent (no correlated calibration systematic — the thing that
+actually kills such programs); assumes they share the SN offset
+parameter. True sirens measure d_L absolutely, which *breaks* the
+M_B–H0 degeneracy and makes them more powerful than modeled here, but a
+population-level lensing/selection systematic at z>3 would be a
+correlated error this Fisher matrix cannot see. Weak-lensing scatter at
+z=4–10 (σ_lens ~ 0.1–0.2 mag) means σ_μ = 0.05 is per-object optimistic
+unless delensed; read the σ_μ = 0.15–0.30 rows as the realistic ones.
 
 ## Phase 3 — Everpresent Λ vs DESI — *(in progress)*
 
