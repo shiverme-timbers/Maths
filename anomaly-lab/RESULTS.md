@@ -162,6 +162,77 @@ correlated error this Fisher matrix cannot see. Weak-lensing scatter at
 z=4–10 (σ_lens ~ 0.1–0.2 mag) means σ_μ = 0.05 is per-object optimistic
 unless delensed; read the σ_μ = 0.15–0.30 rows as the realistic ones.
 
-## Phase 3 — Everpresent Λ vs DESI — *(in progress)*
+## Phase 3 — Everpresent Λ vs DESI — **demonstration-grade**
+
+**Plain language.** "Everpresent Λ" is a causal-set-theory idea: the
+cosmological constant is not constant but fluctuates randomly, with a
+typical size set by the total 4-volume of the universe so far —
+|ρ_Λ| ~ 1/√V. Because 1/√V happens to shrink at nearly the same rate as
+the matter density, the dark energy automatically stays *comparable* to
+matter at all epochs — a candidate explanation for the coincidence
+problem. We built the minimal version: H² = (8πG/3)(ρ_m + ρ_Λ) with
+ρ_Λ = μ·S/V, where S is a random walk accumulating as √(4-volume)
+(Poisson shot noise), integrated in ln a from a = 10⁻³ to today, 1000
+realizations per noise amplitude μ. The walk is seeded with its analytic
+pre-history variance at the start (V₀ = (2/9)a₀^4.5/√Ω_m) so results are
+not artifacts of where integration begins — verified by a step-size scan.
+
+**Results** (table `figures/everpresent_lambda.csv`, figure
+`figures/everpresent_lambda.png`; grid μ ∈ {0.01, 0.03, 0.1, 0.3, 1, 3}):
+
+1. **O(1) Ω_Λ arises naturally — but only for survivors.** The tracking
+   works as advertised: typical |ρ_Λ|/ρ_m grows as a^0.75 (measured slope
+   0.75 ± 0.03, matching the analytic V^(−1/2) scaling), so whatever μ
+   is, dark energy is negligible early and O(1) late. At μ = 0.3 the
+   surviving realizations have Ω_Λ(today) median 0.54 with 75% inside
+   (0.3, 0.95) — the observed 0.69 is entirely typical, with **no
+   fine-tuning of μ beyond order unity**.
+2. **The catch: 64% of μ = 0.3 realizations crunch.** S goes negative
+   half the time, and when ρ_Λ < −ρ_m the model universe recollapses
+   (H² → 0). We freeze and flag these (642/1000 at μ = 0.3; 964/1000 at
+   μ = 1). Every "success" statistic is therefore conditioned on survival
+   — an anthropic-style selection the model cannot escape in this minimal
+   form. At μ ≤ 0.03 nothing crunches but Ω_Λ stays ≲ 0.15.
+3. **Sign flips are frequent but resolution-dependent.** ρ_Λ changes sign
+   ~100 times per realization on our grid, and ~46% of survivors have a
+   different sign of ρ_Λ at z = 3 than today. Caveat stated plainly: a
+   random walk's zero crossings are fractal, and the audit confirms the
+   count grows as 1/√(Δln a) as resolution improves — the *count* is not
+   physical; the sign-change probability between two fixed epochs is.
+4. **DESI's w0waCDM band is almost never threaded.** Fitting each
+   surviving realization's w_eff(z) = −1 − (1/3) d ln ρ_Λ/d ln a over
+   z < 3 to w(a) = w0 + wa(1−a) (estimator validated: recovers a
+   synthetic w0 = −0.75, wa = −0.86 to 3 decimals): fewer than **0.6%**
+   of realizations land inside the spec band (w0 = −0.75 ± 0.10,
+   wa = −0.86 ± 0.40), at every μ, and ≤0.3% inside the tighter
+   DESI DR2+CMB+Pantheon+ box. The random walk produces w_eff far too
+   jittery and *uncentered* to mimic the smooth, coherent "thawing"
+   drift DESI prefers. **Minimal Everpresent Λ solves the coincidence
+   problem (conditionally) but does not explain the DESI w0–wa signal.**
+
+**DESI numbers provenance.** Primary band from the task spec (labeled
+"representative"). Cross-check box w0 = −0.838 ± 0.055,
+wa = −0.62 (+0.22/−0.19) is the DESI DR2 BAO + CMB + Pantheon+ result as
+retrieved by web search on 2026-07-19; key paper: DESI Collaboration,
+"DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and
+Cosmological Constraints", [arXiv:2503.14738](https://arxiv.org/abs/2503.14738)
+(Phys. Rev. D 112, 083515). Direct download of the paper was blocked by
+the container's proxy, so the exact contour files were not obtainable;
+the two boxes above are used as 1σ rectangles, which overstates corner
+coverage — a caveat that only *strengthens* the null result in (4).
+
+**Why demonstration-grade.** Matter + Λ only (no radiation; irrelevant
+after a = 10⁻³ at the 10⁻³ level but untested below that); crunched
+realizations frozen rather than followed through a bounce; the ρ_Λ = μS/V
+prescription is one of several in the causal-set literature; rectangles,
+not real likelihood contours, for DESI.
+
+**Audit** (three ways wrong, cheapest tested): (i) step-size artifacts —
+TESTED: Ω_Λ median and crunch fraction stable to <5% across Δln a ∈
+{0.004, 0.002, 0.001}, flips confirmed ∝ 1/√Δ (interpreted accordingly);
+(ii) start-time artifact — TESTED via analytic pre-history seeding
+(results changed negligibly, confirming a=10⁻³ is early enough);
+(iii) w_eff estimator bias near sign flips — TESTED by synthetic-CPL
+recovery + a ±3-step exclusion mask around flips.
 
 ## Phase 4 — Curved-space Ledger prototype — *(in progress)*

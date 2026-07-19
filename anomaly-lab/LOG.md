@@ -114,6 +114,27 @@
   of the DESI DR2 paper was not attempted from this container; the spec
   band is used and labeled as such in RESULTS.md — no citation is invented.
 - 1000 realizations per mu_amp on a log grid mu_amp in {0.01 ... 3}.
+- REVISION during implementation: the walk is seeded with its analytic
+  matter-era pre-history (V0 = (2/9) a0^4.5 / sqrt(Om0), S0 ~ N(0,
+  sqrt(V0))) instead of V=S=0. Without this, the first-step rho_L ~
+  mu/sqrt(dV_first) is a pure resolution artifact (continuum S/V is
+  singular at V=0). Physical outputs changed little, confirming a0=1e-3
+  is early enough, but the seeding removes the formal dlna-dependence of
+  the initial condition.
+- DESI numbers: direct fetch of arXiv:2503.14738 blocked by the proxy
+  (HTTP 403); web search on 2026-07-19 confirmed the paper and returned
+  DR2+CMB+Pantheon+ w0 = -0.838 +/- 0.055, wa = -0.62 +0.22/-0.19, used
+  as a cross-check box alongside the spec band. No contour files were
+  obtainable; rectangles used and the approximation stated.
+
+### Phase 3 audit (three most likely failure modes, cheapest tested)
+1. Step-size dependence — TESTED (cheapest): dlna in {4e-3, 2e-3, 1e-3}
+   leaves crunch fraction (0.63/0.62/0.66) and Omega_L median
+   (0.554/0.550/0.574) stable; flip counts grow as 1/sqrt(dlna) exactly
+   as a random walk must, so the count is reported with that caveat.
+2. Start-time artifact — TESTED via the pre-history seeding revision.
+3. w0/wa estimator bias — TESTED: synthetic CPL rho_L with w0=-0.75,
+   wa=-0.86 recovered to 3-4 decimals through the same code path.
 
 ## Phase 4 — curved 1+1 Ledger prototype
 - Conformal reduction: 1+1 FRW ds^2 = a(eta)^2(-deta^2+dx^2); massless
