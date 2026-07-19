@@ -150,3 +150,29 @@
 - Parity violation quantified by a k-odd Wilson-like term delta*sin(k)
   added to the mass channel; transfer per crossing measured against the
   Landau-Zener prediction P = exp(-pi m_perp^2 / v).
+- Numerics: interaction picture (dynamic z-phase removed analytically),
+  RK4 vectorized over modes, tanh sweep (adiabatic wings -> exponential
+  window convergence); initial/final states are exact adiabatic
+  eigenvectors rotated into the interaction frame.
+- BUG CAUGHT during development: lower-branch eigenvector was initially
+  (-(e+m), Delta) instead of (Delta, -(e+m)); the flat LZ control gate
+  exposed it immediately. Recorded as evidence for keeping analytic
+  controls in front of every physics claim.
+- FINDING: with the first curved background (a_dip, chosen so a'(0)=0
+  for a clean rescaling test), parity-violation leakage vanished at
+  linear order: v' = a'M' + aM'' = 0 at the crossing kills the +/-k
+  rate split. Linear leakage needs BOTH delta_pv != 0 AND v'(eta_c) != 0;
+  the ledger experiment therefore uses a tilted background a_tilt with
+  a'(0) = eps/tau. On a_dip the effect is O(delta^2) and tiny.
+
+### Phase 4 audit (three most likely failure modes, cheapest tested)
+1. Integrator error masquerading as physics — TESTED (cheapest): step
+   doubling shifts P by 2.1e-7, window +50% by 4.0e-9; the 6.6e-6
+   deviation from the LZ formula at Delta=0.5 is the physical
+   finite-(Delta/m0)^2 Demkov-Kunike-type correction, not noise.
+2. Machine-zero N5 trivially true (e.g. no transfer happening) — checked:
+   mean transfer 0.83 in the same run; delta_pv != 0 breaks the zero
+   linearly as predicted.
+3. Eigenvector/projection convention error — one instance actually
+   occurred and was caught by the flat LZ gate (see BUG above); the gate
+   is now a permanent test.

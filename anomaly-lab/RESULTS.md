@@ -235,4 +235,88 @@ TESTED: Ω_Λ median and crunch fraction stable to <5% across Δln a ∈
 (iii) w_eff estimator bias near sign flips — TESTED by synthetic-CPL
 recovery + a ±3-step exclusion mask around flips.
 
-## Phase 4 — Curved-space Ledger prototype — *(in progress)*
+## Phase 4 — Curved-space Ledger prototype — **demonstration-grade**
+
+**Plain language.** The earlier "Ledger Theorem" work showed, in a flat
+1+1-dimensional toy, that when the fermion vacuum flips sign, quantum
+states hop between energy branches with the Landau–Zener probability, and
+that mirror-image momentum modes (+k and −k) always hop in *opposite*
+chirality directions, so the books balance to zero exactly. The question
+here: does putting the same physics on an expanding/contracting universe —
+one whose effective cosmological term sweeps de Sitter → anti-de Sitter →
+de Sitter — unbalance the ledger? Design doc:
+`docs/design_3p1_eta_sweep.md`; prototype: `src/phase4_curved_ledger.py`;
+gates: `tests/test_phase4.py` (5/5).
+
+**Key structural observation** (in the design doc, worth stating first):
+the FRW scale factor enters the per-mode 1+1 problem only as
+m_eff(η) = a(η)·M(η), and a(η) > 0 always. *Geometry alone cannot create
+a mass-zero crossing* — the sweep must flip a vacuum condensate M(η)
+(e.g. a Yukawa-coupled scalar tracking the Λ epoch). Curvature's role is
+confined to modulating the crossing.
+
+**Quantified results:**
+
+1. **Landau–Zener transfer, flat control:** measured vs exp(−πΔ²/v)
+   agrees to 1×10⁻⁶ … 2×10⁻⁵ across gaps Δ = 0.3–0.7 — the prior
+   4-decimal verification standard is met and exceeded. Numerics
+   converged to 2×10⁻⁷ (step doubling) and 4×10⁻⁹ (window extension);
+   the residual ~7×10⁻⁶ is the physical finite-(Δ/m₀)² correction to the
+   idealized LZ formula, resolved by the integrator.
+2. **Curvature rescales the exponent exactly as predicted:**
+   P = exp(−πΔ²/(a(η_c)·|M′(η_c)|)). With a contracted background
+   a(η_c) = 0.5, the measured ln P ratio is 2.00044 vs the predicted
+   2.00000. A deep-AdS (contracted) crossing is exponentially *more
+   adiabatic*: curvature suppresses transfer; expansion enhances it.
+3. **The parity obstruction survives curvature untouched:** the signed
+   chirality ledger over ±k pairs is N₅ = −9×10⁻¹⁶ (machine zero) on the
+   curved background, while the mean per-mode transfer is 0.83 — the
+   crossings are violently active, and the books still balance exactly.
+   **No FRW Λ-sweep, however strong, books net chirality.**
+4. **Asymmetry requires parity-violating structure, and we quantified the
+   leakage:** adding a k-odd mass term δ·sin(k) gives
+   N₅ = −0.0294·δ (per 12 ±k mode pairs), exactly linear over
+   δ ∈ [0.001, 0.03] (ratios 1:3:10:30 reproduced to 4 significant
+   figures). A subtlety found on the way: linear leakage also requires a
+   nonzero *gradient* of the crossing rate at the crossing
+   (v′(η_c) ≠ 0); on backgrounds tuned so a′(η_c) = 0 the leakage is
+   suppressed to O(δ²) with a tiny coefficient — parity violation alone
+   is necessary but not sufficient at linear order.
+5. **Full dS→AdS→dS double crossing:** the two crossings interfere
+   (Stückelberg oscillations bounded by the 4P(1−P) envelope, figure
+   `figures/curved_ledger.png`); per-crossing transfer spans 0.20–0.997
+   over the mode range, reproducing the all-or-nothing behavior (P → 1
+   as Δ → 0) of the flat toy.
+
+**Caveats.** 1+1 momentum-space prototype: no backreaction of the pumped
+energy on a(η), condensate profile M(η) prescribed rather than solved,
+lattice dispersion sin k with a parity-symmetric cutoff (regulator
+discipline per the design doc), two-level truncation per mode (exact for
+this Hamiltonian). The 3+1 program in the design doc is designed, not run.
+
+**Audit** (three ways wrong, cheapest tested): (i) integrator error —
+TESTED: step/window convergence at 2×10⁻⁷/4×10⁻⁹; (ii) machine-zero N₅
+being trivial (dead code) rather than physical cancellation — checked:
+mean transfer 0.83 in the same run, and δ ≠ 0 breaks the zero exactly as
+predicted; (iii) eigenvector/projection convention errors — caught one
+during development (wrong lower-branch eigenvector, found by the LZ
+control), which is precisely why the flat control gate exists.
+
+---
+
+## Overall verdict
+
+- The Hubble tension is a **rigid offset** over the supernova range, but
+  a reconciling logarithmic glide (α = 0.0122) hides inside the errors:
+  α = +0.0053 ± 0.0153, and with Ω_m freed the SN data cannot referee at
+  all (Phase 1, 2a).
+- No survey, sky direction, or Ω_m choice changes that verdict (Phase 2),
+  and ~a dozen σ_μ ≈ 0.05 high-z anchors (or ~10² at 0.15 mag) would
+  settle it (Phase 2d).
+- Everpresent Λ naturally makes Ω_Λ ~ O(1) — for the ~1/3 of universes
+  that survive their own negative-Λ excursions — but its jittery w_eff
+  almost never (<0.6%) mimics the smooth DESI w0–wa signal (Phase 3).
+- And if one hoped a cosmological Λ-sweep could pump net chirality out of
+  the Dirac sea: it cannot. The parity ledger balances to machine zero on
+  curved backgrounds; asymmetry costs explicit parity violation *and* a
+  rate gradient, and we measured the price: N₅ ≈ −0.03 δ (Phase 4).
