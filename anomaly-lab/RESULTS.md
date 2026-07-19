@@ -603,11 +603,21 @@ prefactor (Phase 7's p = ½), crunch epidemic = recurrence, conditional
 Ω_Λ = Yaglom. The falsification chain closes into one sentence:
 *Pantheon+ measures the envelope exponent p = −0.009 ± 0.039, and the OU
 reduction proves the stochastic dressing has no freedom left to rescue
-p = ½.* Honesty about novelty: the ingredients (Itô, OU spectral theory,
-Sheppard's formula, Yaglom limits) are classical; the identification and
-its cosmological consequences appear new to this model, though our
-literature access from this container is limited and the claim is
-offered with that caveat.
+p = ½.* Novelty was checked against the literature by a targeted search
+(`docs/prior_art.md`): the marginal 1/√V law and the qualitative
+"sign flips ~once per Hubble time" statement are prior art (as is the
+"H² < 0 crash" phenomenon, named in
+[arXiv:2307.13743](https://arxiv.org/abs/2307.13743)), and the original
+ADGS Model 1 update rule ([astro-ph/0209274](https://arxiv.org/abs/astro-ph/0209274))
+is identically our dS = ξ√dV — but no OU identification, survival law,
+Rayleigh conditional, or exact flip formula was found. Full texts were
+proxy-blocked; the claim carries that caveat. One scoping consequence
+for Phase 6c is recorded in `docs/prior_art.md`: Aspects II reportedly
+finds some Model 1 seeds fitting SN Ia better than ΛCDM under their
+(different) variant, volume definition, and fitting freedom — our 0/96
+falsification is scoped to the minimal comoving-volume implementation
+with Ω_m fixed, and a faithful light-cone-volume Model 1 re-run is the
+right follow-up before asserting conflict.
 
 **Audit** (three ways wrong, cheapest tested): (i) SDE discretization —
 TESTED at the harshest level available: absolute flip-count agreement at

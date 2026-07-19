@@ -6,10 +6,19 @@ ingredients are classical — Itô's lemma, the Lamperti-type scaling
 transform, OU spectral theory, Sheppard's orthant formula (1899), Yaglom
 limits. The *identification* — that the minimal Everpresent-Λ cosmology
 reduces exactly to this structure, and what follows for cosmic mortality
-and the conditional vacuum-energy distribution — appears to be new; we
-have not found it stated in the causal-set literature, which treats the
-model numerically. (That literature search was limited; the claim of
-novelty is offered accordingly.)
+and the conditional vacuum-energy distribution — appears to be new. A
+targeted prior-art search (`docs/prior_art.md`, 2026-07-19) confirms the
+literature contains the marginal law (Λ ~ ±1/√V) and the qualitative
+"sign flips once per Hubble time" folklore, and names the H² < 0 crash
+phenomenon, but no OU/stationary-process identification, no analytic
+survival law, no conditional (Rayleigh) distribution, and no exact
+flip formula were found. Full-text access was proxy-blocked, so the
+search rests on abstracts and snippets; the novelty claim is offered
+with that caveat, and the original ADGS Model 1 update rule (confirmed
+verbatim by search) is identically our dS = ξ√dV, ρ_Λ = μS/V — so the
+reduction applies to the literature's Model 1 directly, up to their use
+of the past light cone volume for V (the reduction is insensitive to
+which monotone V drives the noise).
 
 ## 1. The reduction (exact, no approximation)
 
