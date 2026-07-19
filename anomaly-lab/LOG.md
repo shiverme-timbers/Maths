@@ -293,3 +293,36 @@
 3. Omega_m degeneracy sold as a measurement — handled by reporting
    p_hat(Om) explicitly (+0.087 / -0.009 / -0.16 at 0.28 / 0.334 /
    0.40) and pinning only the Om-stable exclusion (>15 sigma) in tests.
+
+## Phase 8 — the OU reduction
+- Derivation order: the reduction (x = S/sqrt(V), tau = ln V, Ito ->
+  OU with theta = 1/2) was written down FIRST, its three consequences
+  derived on paper (Sheppard flip law, Dirichlet eigenvalue 1/2 for the
+  mortality exponent, Rayleigh Yaglom limit), and only then tested
+  against the integrator. The first test used the EXISTING Phase 3
+  production output (103.4 flips at mu = 0.01) against the formula's
+  104.2 with zero adjustments: 0.8 sigma.
+- run_future extends the Phase 3 discretization unchanged into a > 1;
+  no new modeling choices, so agreement tests the theorems, not tuning.
+- Mortality fit window: last 4 tau-units with >= 30 survivors per bin;
+  slope at two depths (-0.450 at lna_end = 3, -0.478 at 4) approaches
+  -1/2 from below as the absorbing boundary b(tau) ~ (Om/mu) a^-3
+  sqrt(V) recedes -- the direction of approach is itself a prediction.
+- Yaglom sample at lna = +4: n = 167 of 400,000; KS 0.048 vs Rayleigh
+  (5% critical value at that n is 0.106); mean 1.326 vs sqrt(pi/2) =
+  1.253, converging from above (finite-b bias, as expected: universes
+  that survived the b > 0 epochs are biased high).
+- Novelty claim scoped: ingredients classical (Ito/Lamperti, OU
+  spectra, Sheppard 1899, Yaglom); the application to Everpresent
+  Lambda appears new; literature access from this container is limited
+  and the caveat is stated in RESULTS.md and docs/ou_reduction.md.
+
+### Phase 8 audit (three most likely failure modes, cheapest tested)
+1. SDE discretization error — TESTED (cheapest and harshest): absolute
+   flip counts at three resolutions probe the discrete process's
+   autocorrelation directly; pulls +0.4/+0.1/+0.3 sigma.
+2. Mortality fit-window sensitivity — TESTED at two depths; monotone
+   approach to -1/2 in the predicted direction.
+3. Non-stationarity from seeding or backreaction — TESTED: Var(x) = 1
+   preserved through the full run at mu = 0.01 (gate), and the Phase 3
+   seed is exactly the OU stationary law.
