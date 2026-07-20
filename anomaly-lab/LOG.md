@@ -388,6 +388,65 @@
   (comoving); Phase 6c scope note updated via docs/prior_art.md and
   docs/lightcone_model1.md.
 
+## Phase 11 — the retrodiction theorem and the recombination squeeze
+- Prior-art search FIRST (2026-07-20, snippets only, full texts still
+  proxy-blocked): Zwane-Afshordi-Sorkin 1703.06265 did confront seeded
+  realizations with Planck 2015 via CAMB — the CMB test as such is
+  prior art. Snippets: ~0.14% of Model 1 seeds match LCDM's SN chi2
+  (~0.015% better it); their CMB fits required ad hoc SUPPRESSION of
+  Lambda near last scattering and still sat ~20 above LCDM's chi2. No
+  statement found of the retrodiction identity, bridge structure,
+  QSD-vs-Doob laws, or any closed-form census. Planck anchors fixed by
+  search: 100 theta_* = 1.0411 +/- 0.0003 (2018 VI), f_EDE < 0.087
+  (95%, 2018 primary spectra); z_* = 1089.9.
+- Theorem R proved via the Brownian bridge (E[S(V')|S(V0)] = S(V0)V'/V0)
+  BEFORE any code; the OU route (envelope e^{+dtau/2} x autocorrelation
+  e^{-dtau/2} = 1) recorded as the structural reading. Scope: unkilled,
+  any monotone volume clock. MC gates: bridge/martingale means to <5%
+  (measured 1.1%/1.0%); exact-Gaussian identity to 1e-12.
+- Conditional-law pair: exit (today) = QSD ~ D_nu1 e^{-x^2/4}; interior
+  (recombination, conditioned on surviving past AND future) = Doob
+  h-transform ~ D_nu1^2. Both gated by KS against killed-OU MC with the
+  ORDERING as the discriminator (interior must prefer D^2, exit must
+  prefer QSD).
+- Census factorization licence: corr(x_rec, x_today) = (1+z_*)^{-3} =
+  7.7e-10 (OU autocorrelation over dtau = 6 ln(1+z_*)); gated as an
+  inequality and measured in the cosmological MC.
+- SN factor: Theorem R3 bridge covariance (conditioned dx(today) = 0)
+  linearized through the exact Phase 1 GLS weights -> sigma_alpha(b) =
+  kappa/b exactly (kappa = 0.328 from the full Pantheon+ covariance).
+  Known omissions: killing and the log nonlinearity; checked against
+  the MC pass rate (6.9% linearized vs 5.3% measured at b = 1.84).
+- theta_* design decisions (all model-favorable where discretionary):
+  r_s granted UNPERTURBED; distance scale calibrated per realization by
+  offset-only GLS on the SN range (observer's calibration); statistic
+  is the SHAPE-only residual Delta ln theta_* = -[ln(D_mod/D_ref)(z_*)
+  + (ln10/5) c_hat]. Null gate: constant-Lambda history -> 0 to 1e-12.
+  Sign gate: energy hidden above the SN range must give POSITIVE shift
+  (a first draft of this gate had the sign backwards; fixed before any
+  production run — recorded as the usual argument for sign gates).
+- run_lightcone extended with snapshot_lna (x recorded for ALL
+  realizations at chosen steps) and history_lna_start; neither touches
+  the RNG stream (gated: identical alive/x_final with and without).
+  Census is three identical-RNG passes: snapshots -> glide on the
+  viable window -> full history for SN passers only (memory discipline
+  as in Phase 10).
+- eps tolerance treated as an axis {0.02, 0.05, 0.10} rather than one
+  number, since the Planck EDE bound is model-dependent; the tightest
+  quoted claim uses the most generous eps.
+
+### Phase 11 audit (three most likely failure modes, cheapest tested)
+1. Conditional-law misidentification (QSD where Doob belongs) — TESTED
+   (cheapest and sharpest): KS ordering gates on killed-OU MC, then the
+   same comparison inside the full cosmological run.
+2. theta_* pipeline sign/normalization error — TESTED: exact null gate
+   (constant Lambda -> 0 at 1e-12) plus the positive-shift shape gate,
+   which caught a real sign error in the test itself during development.
+3. Census over-claiming from mean-field factors — handled structurally:
+   the MC census (which contains the self-moat feedback credits) is
+   reported alongside the closed form, and the headline number is the
+   MODEL-FAVORABLE one.
+
 ### Phase 10 audit (three most likely failure modes, cheapest tested)
 1. Singular start — OCCURRED and was caught by zero-survivor output;
    fixed with analytic seeding, asserted to 1e-10 against L1.

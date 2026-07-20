@@ -730,6 +730,124 @@ two-pass RNG-identical replay, gated by the pass-rate test.
 
 ---
 
+## Phase 11 — The retrodiction theorem and the recombination squeeze — **proved + verified** (theorems and laws), **demonstration-grade** (census tolerances)
+
+Phase 10 ended its census "before any CMB test." This phase runs that
+test — and on the way found the theorem that explains why the model can
+impersonate ΛCDM at all (`docs/recombination_squeeze.md`,
+`src/phase11.py`, gates `tests/test_phase11.py` 12/12, figure
+`figures/recombination_squeeze.png`, tables
+`figures/recombination_squeeze.csv`, `figures/squeeze_passers.csv`).
+
+**Theorem R (retrodiction/forecast) — proved, one line, then verified.**
+For any model of the family dS = ξ√dV, ρ_Λ = μS/V (either volume
+clock, any cosmology, no crunch-conditioning): conditioned on the
+vacuum's value *today*,
+
+> **E[ρ_Λ(V′) | ρ_Λ(V₀)] = ρ_Λ(V₀) for every past V′ < V₀** — the
+> mean retrodicted history is exactly a cosmological constant —
+
+because the conditioned past of a Brownian motion is a Brownian bridge,
+E[S(V′)|S(V₀)] = S(V₀)·V′/V₀, and the V′ cancels against S/V′. Forward
+in time the same computation gives E[ρ_Λ] = ρ_Λ(V₀)·V₀/V′: the
+model's expected future vacuum decays as **1/V**, faster than its own
+1/√V envelope. In OU language the backward cancellation is
+e^(+Δτ/2)·e^(−Δτ/2) = 1 — the envelope's ½ and the relaxation's ½ are
+the same square root, annihilating in conditional mean. Monte Carlo:
+backward constancy holds to 1.1%, forward 1/V to 1.0% (n_cond = 29,065);
+the exact-Gaussian identity gate holds to 10⁻¹².
+**Consequence:** the model mimics ΛCDM *in conditional mean* and
+deviates *only in variance* (bridge noise of fractional-matter size
+√(1−V′/V₀)/b, Theorem R3) — so every observable's pass rate is the
+Gaussian mass of a tube around a ΛCDM history, and everything below
+kills the model by variance, never by mean.
+
+**Two conditional laws, one Weber function.** A surviving population
+obeys *different* laws at the observation endpoint and in the interior
+of its history: the exit law (today) is the QSD ∝ D_{ν₁}(x)e^(−x²/4)
+(Phases 8–10), while an interior epoch — conditioned on surviving both
+before *and* after, e.g. recombination — obeys the Doob-transformed law
+∝ **D_{ν₁}(x)²**. Killed-OU Monte Carlo discriminates cleanly
+(interior: KS 0.009 vs D², 0.055 vs QSD; exit: 0.006 vs QSD, 0.067 vs
+D²). Limits: b→∞ gives N(0,1) for both; b→0 gives Rayleigh (exit,
+Phase 8) vs x²e^(−x²/2) (interior).
+
+**The squeeze (closed form).** Light-cone Model 1 has one parameter,
+b = 0.184/μ. Four requirements multiply — factorization licensed by
+corr(x_rec, x_today) = (1+z_*)⁻³ = 7.7×10⁻¹⁰, measured +0.0024 ± 0.0034
+in the simulation — and every factor is explicit: survival
+exp(−6λ(b)ln(1/a_start)); Λ-like today (QSD mass of [1.5b, 3b]);
+SN-smooth (bridge-Gaussian tube through the exact Phase 1 GLS weights,
+σ_α = 0.328/b — linearized theory 6.9% vs measured 5.3% at b = 1.84);
+CMB-quiet (Doob mass of |x| < εb, with Planck 2018 bounding a smooth
+component near last scattering at f_EDE < 0.087, 95% CL). Maximizing
+the product over b (figure, left panel; full table in the csv):
+
+| tolerance ε at z_* | best case P_max | at b* (μ*) |
+|---|---|---|
+| 0.02 | 4.2×10⁻⁷ | 2.00 (0.092) |
+| 0.05 | 1.1×10⁻⁶ | 2.00 (0.092) |
+| 0.10 | 2.1×10⁻⁶ | 2.00 (0.092) |
+
+The optimum sits at μ* ≈ 0.09 — essentially the μ ≈ 0.1 the literature
+actually simulates — and the model's **global best case is a ~10⁻⁶
+coincidence** even granting a generous 10% of the matter density in
+vacuum fluctuation at recombination.
+
+**The Monte Carlo census (μ = 0.10, 400,000 realizations, with all
+feedback credits).** Alive 21.7% → Λ-like 5.94% of survivors → SN-pass
+4.68% (241/5150) → CMB-quiet at recombination: joint counts **7 / 24 /
+43 per 400k** at ε = 0.02 / 0.05 / 0.10 — i.e. ~2–11×10⁻⁵, about 20–50×
+the mean-field closed form, the self-moat feedback credit included. The
+Doob factor itself is verified to 1–3%: P(|ρ_Λ|/ρ_m < ε at z_* | alive)
+measured 0.0323/0.0805/0.159 vs closed-form 0.0331/0.0827/0.164.
+
+**The fifth kill: the acoustic scale.** For the 241 SN-passing
+universes, granting an *unperturbed* r_s and calibrating each
+realization's distance scale on the SN range exactly as an observer
+would, the shape-only shift of θ_* = r_s/D_M(z_*) has **median
+|Δln θ_*| = 0.0655 = 227 σ_Planck**; 0 of 241 fall within 1σ, and only
+3.3% within even a 10σ tolerance. The complete joint census — alive ∧
+Λ-like ∧ SN-smooth ∧ CMB-quiet ∧ θ_* within a *ten-sigma* tolerance —
+is **0, 0, and 2 per 400,000** at ε = 0.02, 0.05, 0.10, and **0 per
+400,000 everywhere at Planck's actual 1σ**: rate ≤ 5×10⁻⁶ measured,
+95% Poisson upper bound 7.5×10⁻⁶ at the central tolerance (per-passer
+table: `figures/squeeze_passers.csv`).
+
+**The feedback fingerprint in the conditional law.** At μ = 0.10 the
+*global* interior law leans QSD (KS 0.045) over mean-field Doob (0.102)
+— the self-moat feedback fattens the near-boundary population (the
+figure's middle panel shows survivors living *below* the mean-field
+boundary, an impossibility in mean field), while leaving the
+census-relevant region near x = 0 intact (hence the 1–3% agreement
+above). A companion run at μ = 0.15 also leans QSD but with only 104
+survivors cannot resolve a μ-trend; the attribution therefore rests on
+the visible mechanism (below-boundary survivors), not on a trend, and
+the clean interior-law ordering is claimed only where it was gated: the
+constant-boundary killed-OU control.
+
+**Caveats.** Minimal, unsuppressed Model 1; Ω_m = 0.334 fixed; matter
+era only (radiation-era tracking would tighten the squeeze); ε spans
+generous-to-tight rather than committing to one Boltzmann-level number;
+r_s granted unperturbed (model-favorable); the SN-pass factor's
+linearization ignores killing and log-nonlinearity (quantified: 6.9% vs
+5.3%); prior art scoped in `docs/prior_art.md` — Zwane–Afshordi–Sorkin
+ran the CMB confrontation numerically (with ad hoc suppression of Λ
+near last scattering, still Δχ² ≈ +20); the closed-form census and both
+theorems appear new, full-text access still proxy-blocked.
+
+**Audit** (three ways wrong, cheapest tested): (i) conditional-law
+misidentification — TESTED by KS *ordering* gates (interior must prefer
+D², exit must prefer QSD) on killed-OU MC; (ii) θ_* pipeline sign or
+normalization error — TESTED by the exact null gate (constant-Λ history
+→ 0 at 10⁻¹²) and a positive-shift shape gate, which caught a real sign
+error in the gate's own first draft; (iii) census over-claiming from
+mean-field factors — handled structurally by quoting the MC census
+(feedback credits included) alongside the closed form and letting the
+model-favorable number lead.
+
+---
+
 ## Overall verdict
 
 - The Hubble tension is a **rigid offset** over the supernova range, but
@@ -775,6 +893,16 @@ two-pass RNG-identical replay, gated by the pass-rate test.
   Rayleigh-distributed vacuum energy, and a 126-year-old orthant formula
   retro-dicts our simulation's flip counts to 0.1σ with no free
   parameters (Phase 8, `docs/ou_reduction.md`).
+- Conditioned on its value today, Everpresent Λ's mean history is
+  *exactly* a cosmological constant (Brownian-bridge retrodiction
+  theorem) and its mean future decays as 1/V — the model impersonates
+  ΛCDM in mean and can only die by variance. It does: at recombination
+  the tracking variance is the full stationary size, and the complete
+  census — alive ∧ Λ-like ∧ SN-smooth ∧ CMB-quiet ∧ acoustic-scale —
+  passes **0 of 400,000** realizations at every reasonable tolerance
+  (closed-form best case ~10⁻⁶ before θ_*, at the literature's own
+  μ ≈ 0.1; median acoustic shift of SN passers 227σ_Planck). The
+  coincidence-problem solver ends as a ≲10⁻⁶ coincidence (Phase 11).
 - What is immutable in all of this is audited in `docs/immutability.md`:
   the symmetry cancellations (proved, bit-exact in IEEE arithmetic) sit
   above the data-facing numbers, which ride on declared conventions —

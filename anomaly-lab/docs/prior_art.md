@@ -75,6 +75,27 @@ actively studied (e.g. analytic OU survival analysis, J. Stat. Phys.
 2020/2024) — the novelty claim is strictly the *identification and its
 cosmological consequences*, never the stochastic machinery.
 
+## Phase 11 addendum (2026-07-20): the CMB confrontation
+
+Targeted snippet-level searches (full texts still proxy-blocked):
+
+- [Zwane, Afshordi & Sorkin](https://arxiv.org/abs/1703.06265) DID run
+  seeded realizations through CAMB against Planck 2015 — the CMB
+  confrontation as such is prior art. Snippets recovered: ~0.14% of
+  Model 1 seeds produce SN Ia chi2 comparable to ΛCDM (~0.015% better);
+  their CMB fits required **suppressing Λ near the last scattering
+  surface**, and even so remained Δχ² ≈ +20 above ΛCDM. This is the
+  literature's own numerical sighting of the recombination problem that
+  Phase 11 closes in closed form for the unsuppressed minimal model.
+- Planck anchors (2018 VI, via search): 100 θ_* = 1.0411 ± 0.0003;
+  f_EDE < 0.087 (95% CL, primary spectra).
+- NOT found in any search: the retrodiction identity
+  E[ρ_Λ(past)|ρ_Λ(today)] = ρ_Λ(today) (Brownian-bridge cancellation),
+  the 1/V conditional forecast, the exit-vs-interior (QSD vs Doob D²)
+  law pair for surviving realizations, or a closed-form/parameter-free
+  census with a global best case over the model's parameter. Claimed as
+  new with the standing access caveat.
+
 ## Reconciliation note (flagged for follow-up, affects Phase 6c scope)
 
 Aspects II reportedly finds some Model 1 realizations fitting SN Ia

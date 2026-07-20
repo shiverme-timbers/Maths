@@ -11,13 +11,18 @@ make figures   # regenerate every number and figure in RESULTS.md
 ```
 
 Highlights: the volume-exponent measurement p = −0.009 ± 0.039
-(Λ ~ V^(−1/2) excluded at 17σ) in Phase 7, and the exact reduction of
+(Λ ~ V^(−1/2) excluded at 17σ) in Phase 7; the exact reduction of
 Everpresent Λ to an Ornstein–Uhlenbeck process (`docs/ou_reduction.md`)
-in Phase 8.
+in Phase 8; the Weber-function mortality law (`docs/weber_backbone.md`)
+in Phase 9; the closed-form solution of light-cone Model 1
+(`docs/lightcone_model1.md`) in Phase 10; and the retrodiction theorem
+(conditioned on today, the model's mean history IS ΛCDM) plus the
+recombination squeeze (best case ~10⁻⁶ before the acoustic-scale test)
+in Phase 11 (`docs/recombination_squeeze.md`).
 
-Layout: `src/` analysis code (phase1–4), `tests/` regression gates,
+Layout: `src/` analysis code, `tests/` regression gates,
 `figures/` generated tables + plots, `data/` raw data (fetched, not
-committed), `docs/` the Phase 4 design document.
+committed), `docs/` theory notes and design documents.
 
 Setup: `python3 -m venv .venv && .venv/bin/pip install numpy scipy
 matplotlib pandas pytest`.

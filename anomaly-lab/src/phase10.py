@@ -48,16 +48,28 @@ B_CONST = (4.0 / 9.0) * np.sqrt(3 * np.pi / 55)   # = 0.18398... (times 1/mu)
 ALPHA_MEAS, SIGMA_ALPHA_MEAS = 0.00528, 0.01535
 
 
-def run_lightcone(mu_amp, n_real, seed=20260719, keep_history_for=None):
+def run_lightcone(mu_amp, n_real, seed=20260719, keep_history_for=None,
+                  history_lna_start=None, snapshot_lna=()):
     """Vectorized light-cone Model 1 integrator, a from A_START to 1.
 
-    keep_history_for: optional index array; rho_L history on z<3 is
-    stored only for those realizations (two-pass memory trick).
+    keep_history_for: optional index array; rho_L history (from z<3 by
+    default, or from history_lna_start) is stored only for those
+    realizations (two-pass memory trick).
+    snapshot_lna: optional ln(a) values; x = S/sqrt(V) is recorded for
+    ALL realizations at the nearest grid step (dead ones stay frozen at
+    their death values -- filter with `alive` / `lna_death`).  Neither
+    option touches the RNG stream, so runs with identical (mu_amp,
+    n_real, seed) are realization-for-realization identical.
     Returns final state + per-step diagnostics.
     """
     rng = np.random.default_rng(seed)
     lna = np.arange(np.log(A_START), 0.0 + DLNA / 2, DLNA)
-    i_zfit = np.searchsorted(lna, np.log(1.0 / 4.0))
+    i_zfit = np.searchsorted(
+        lna, np.log(1.0 / 4.0) if history_lna_start is None
+        else history_lna_start)
+    snap_idx = np.array([int(np.argmin(np.abs(lna - s)))
+                         for s in snapshot_lna], dtype=int)
+    x_snap = np.zeros((len(snap_idx), n_real))
     # analytic matter-era pre-history seed (else the first-step rho_L is
     # the mu/sqrt(dV) singular-start artifact, cf. LOG.md Phase 3):
     # a = C t^{2/3}, eta = 3 t^{1/3}/C, M_k = 3^k C^{3-k} t^{3+k/3}/(3+k/3)
@@ -108,13 +120,18 @@ def run_lightcone(mu_amp, n_real, seed=20260719, keep_history_for=None):
             b_mean.append(np.nan)
         if hist is not None and i >= i_zfit:
             hist[i - i_zfit] = rho_l[keep_history_for]
+        if len(snap_idx):
+            for j in np.flatnonzero(snap_idx == i):
+                x_snap[j] = np.where(
+                    V > 0, S / np.sqrt(np.maximum(V, 1e-300)), 0.0)
     omega_l = np.where(alive, rho_l / (OM0 + rho_l), np.nan)
     x_final = np.where(V > 0, S / np.sqrt(np.maximum(V, 1e-300)), 0.0)
     return {"lna": lna, "alive": alive, "omega_l": omega_l,
             "x_final": x_final, "t": t, "V": V,
             "surv_frac": np.array(surv_frac), "v_det": np.array(v_det),
             "b_mean": np.array(b_mean), "lna_death": lna_death,
-            "hist": hist, "lna_fit": lna[i_zfit:]}
+            "hist": hist, "lna_fit": lna[i_zfit:],
+            "x_snap": x_snap, "snap_lna": lna[snap_idx]}
 
 
 # ----------------------------------------------------------- L1-L3 checks
