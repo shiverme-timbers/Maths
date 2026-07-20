@@ -388,6 +388,39 @@
   (comoving); Phase 6c scope note updated via docs/prior_art.md and
   docs/lightcone_model1.md.
 
+## Phase 15 — the CPL ladder
+- Background: CPL rho_DE = (1+z)^{3(1+w0+wa)} exp(-3 wa z/(1+z)),
+  integrated exactly below z_t = 10, dropped above (DE/matter < 0.2%
+  there for the relevant region; common-mode absorbed by a NEW closure
+  calibration CAL15 = 1.0033 for the z_t = 10 leg split; gate: prior
+  chi2 < 0.1 at the Planck reference). Radiation omitted below z_t
+  (0.16% in 1/H at z = 10, parameter-dependent part ~1e-4 of D_M).
+- SN side reuses the Phase 12 whitened machinery verbatim (same L, Xw,
+  P), CPL distances by per-object Gauss-Legendre; reduction gate at
+  (-1, 0) to 1e-6.
+- Validation: no-SH0ES drift-frozen best fit (-0.84, -0.60) vs
+  published DESI DR2+CMB+Pantheon+ (-0.838, -0.62) — the pipeline
+  reproduces the state of the art dead-on before any new claim is made.
+- Finding-1 rescope recorded: SN chi2 span in the CPL cube 236
+  (drift frozen) vs 17.7 (drift free) — 13x, not total silence; the
+  total silence of Phase 14 is exact only for the tilt direction. The
+  DE verdict moves 5.35 -> 4.31 when drift is freed: the no-drift
+  assumption is worth ~1 chi2 unit of dark-energy evidence, and the
+  drift-immune residual lives elsewhere in the plane.
+- Chimera recorded: SH0ES + drift freedom flips the best fit to
+  phantom (w0 = -1.08, wa = 0, H0 = 70.5) vs thawing without SH0ES —
+  the tension and the DE hint deform w(z) in OPPOSITE directions;
+  combined fits manufacture a solution neither dataset prefers.
+- Grids: outer (Om 17, w0 31, wa 23), inner h step 5e-4 (the Phase 13
+  scalloping lesson applied from the start), ob 69.
+
+### Phase 15 audit (three most likely failure modes, cheapest tested)
+1. CPL pipeline error — TESTED: exact (-1, 0) reduction + closure gate.
+2. Disagreement with the state of the art — TESTED: published DESI
+   point reproduced (gate window generous, agreement exact to grid).
+3. Over-claiming the Phase 14 silencing — handled: residual 17.7
+   measured and the claim rescoped in RESULTS.md.
+
 ## Phase 14 — signal ownership audit
 - One fixed audit grid (Om [0.28, 0.34] x 13, alpha_g [0, 0.032] x 17)
   for every drop; the all-data reference is recomputed on that grid

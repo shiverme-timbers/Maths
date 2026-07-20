@@ -33,7 +33,14 @@ BAO tracer (Lyα actually opposes it), most of it is the local anchor
 leaking in (tension-free core: 1.9σ), and the supernovae contribute
 exactly nothing once photometric standardization drift is allowed —
 their role in dynamical-dark-energy evidence is conditional on
-assuming no drift.
+assuming no drift. Phase 15 rebuilds the ladder on the true w0–wa
+background — validated dead-on against the published DESI DR2+CMB+
+Pantheon+ point (−0.84, −0.60) — and refines the finding: drift freedom
+cuts SN information 13× (not to zero), moves the dark-energy verdict by
+only ~1 χ² unit (tension-free core 1.5–1.9σ), and reveals a chimera —
+with the local anchor included the best fit flips from thawing to
+phantom (w0 = −1.08, wa = 0): the tension and the dark-energy hint
+deform w(z) in opposite directions.
 
 Layout: `src/` analysis code, `tests/` regression gates,
 `figures/` generated tables + plots, `data/` raw data (fetched, not

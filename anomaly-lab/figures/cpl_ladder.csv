@@ -1,0 +1,5 @@
+variant,om,w0,wa,H0,dchi2_lcdm
+full, drift-free,0.2850,-1.080,+0.000,70.50,12.036
+full, drift-frozen,0.2950,-0.960,-0.300,69.25,6.046
+no SH0ES, drift-free,0.3150,-0.810,-0.600,67.05,4.312
+no SH0ES, drift-frozen,0.3100,-0.840,-0.600,67.70,5.348

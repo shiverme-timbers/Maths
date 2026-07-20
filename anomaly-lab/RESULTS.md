@@ -1073,6 +1073,66 @@ characterization ranges.
 
 ---
 
+## Phase 15 — The w0–wa ladder: the drift question with real shape freedom — **publication-grade** (validated against the published state of the art)
+
+**Plain language.** Phase 14's headline ("supernovae contribute nothing
+once standardization drift is allowed") was proved in the one-parameter
+glide compression, where the deformation's μ-projection is *exactly*
+the tilt the nuisance absorbs — the most favorable case. Here the full
+anchored ladder is rebuilt on the genuine two-parameter CPL background
+w(a) = w0 + wa(1−a), where supernovae have real shape information
+beyond any tilt. (`src/phase15.py`, gates `tests/test_phase15.py` 4/4,
+figure `figures/cpl_ladder.png`, csv `figures/cpl_ladder.csv`.)
+
+**Validation first.** With drift frozen and no local anchor — the
+standard analysis configuration — this pipeline lands at
+**(w0, wa) = (−0.84, −0.60)**, against the published DESI DR2 + CMB +
+Pantheon+ value (−0.838, −0.62). Dead center, from an independent
+implementation using the compressed distance priors and exact
+profiling (gate-pinned with a generous window; the agreement is much
+tighter than the gate).
+
+**The refined Finding 1.** Over the (Ω_m, w0, wa) space, the SN χ²
+spans 236 units with drift frozen and **17.7** with drift profiled — a
+13× reduction, but *not* silence. The exact silencing of Phase 14 is
+specific to the tilt direction; in the CPL plane the supernovae retain
+genuine drift-immune shape information. **But it barely touches the
+dark-energy verdict**: the no-SH0ES preference for CPL over ΛCDM moves
+only from Δχ² = 5.35 (drift frozen, ≈1.9σ for 2 dof) to 4.31 (drift
+free, ≈1.5σ). The residual SN information constrains the far reaches
+of the plane, not the ΛCDM-vs-thawing question; the evidence for
+dynamical dark energy changes by ~1 χ² unit when the no-drift
+assumption is dropped, and its tension-free core remains **1.5–1.9σ**.
+
+**The chimera.** With the SH0ES anchor *and* drift freedom the ladder's
+best fit changes character entirely: **(w0, wa) = (−1.08, 0.00)**,
+H0 = 70.5, Δχ² = 12.0 — a phantom-side solution (w < −1 raises H0;
+residual tension 2.4σ) with *no* wa evolution, versus the thawing
+(−0.84, −0.60) solution the tension-free data prefer. The Hubble
+tension and the dynamical-dark-energy hint pull the dark-energy sector
+in *different directions* (phantom vs thawing); a combined fit does not
+strengthen one signal, it manufactures a third solution neither dataset
+asked for. This sharpens Phase 13's "different phenomena" verdict:
+they are not only distinct, they are mutually distorting.
+
+**Caveats.** CPL only (two parameters; more flexible w(z) would loosen
+further); distance-prior compression as in Phase 13 (validated above at
+the published point); DE integrated exactly below z = 10, dropped
+above (closure-calibrated, χ²_CMB(Planck point) < 0.1); the drift
+nuisance remains the single log-linear tilt (a redshift-binned drift
+would only strengthen the deflation).
+
+**Audit** (three ways wrong, cheapest tested): (i) CPL pipeline error —
+TESTED: exact reduction to the Phase 12/13 machinery at (−1, 0) (SN χ²
+to 10⁻⁶, BAO template to 10⁻¹²) plus the closure gate; (ii) silent
+disagreement with the state of the art — TESTED: the published DESI
+point reproduced dead-on in the standard configuration; (iii)
+over-claiming Finding 1 — handled by measuring, and reporting, the
+17.7-unit residual SN information and rescoping the Phase 14 statement
+accordingly.
+
+---
+
 ## Overall verdict
 
 - The Hubble tension is a **rigid offset** over the supernova range, but
