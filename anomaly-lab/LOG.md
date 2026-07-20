@@ -388,6 +388,49 @@
   (comoving); Phase 6c scope note updated via docs/prior_art.md and
   docs/lightcone_model1.md.
 
+## Phase 12 — the glide referee (SN + DESI DR2 BAO)
+- Data: official Cobaya-release DESI DR2 BAO files (13 measurements,
+  block covariance) fetched from CobayaSampler/bao_data@master and
+  byte-verified (472 / 2,547 B) in `make data`; loader pins three
+  released values and the LRG1 DM-DH correlation. Retrieval 2026-07-20.
+- Model split defined at the H(z) level: geometric glide
+  H = H0 E_LCDM (1+z)^{-alpha_g} (so "H0 inferred at depth z" is
+  H0(1+z)^{-alpha_g} exactly, and the reconciling value keeps its
+  ln(73.4/67.4)/ln(1101) = 0.0122 definition); photometric drift
+  alpha_p enters mu only. SN nuisances (offset, alpha_p) GLS-profiled
+  with the full covariance; BAO scale s = c/(H0 rd) profiled
+  analytically (enters every observable linearly). All fits are exact
+  linear algebra at fixed (Omega_m, alpha_g); 89 x 131 grid.
+- Efficiency: I(z; ag) = int (1+z')^{ag}/E0 dz' evaluated by weighting
+  ONE Gauss-Legendre base per Omega_m with (1+z)^{ag} node powers
+  (einsum over the alpha_g grid); covariance Cholesky factored once.
+- Validation gates: (a) BAO-alone LCDM control must reproduce the
+  published DR2 Omega_m = 0.2975 +/- 0.0086 — it does, [0.289, 0.306],
+  chi2 10.3/11; (b) alpha_g = 0 SN member must equal the Phase 1 glide
+  fit exactly (chi2 to 1e-6, alpha to 1e-9); (c) s-profile vs brute
+  scan at 1e-6; (d) DV = (z DM^2 DH)^{1/3} identity at 1e-12.
+- GATE-ASSUMPTION LESSON (recorded as an audit hit): the first draft of
+  the headline gate asserted the reconciling geometric glide would be
+  EXCLUDED (dchi2 > 4). Measured: dchi2 = 0.2. The gate encoded the
+  expected verdict instead of characterizing the measurement; rewritten
+  as characterization gates. Never gate on the hoped-for answer.
+- Grid-edge NaN in the first full scan (alpha_g interval open above
+  +0.06) caught by the interval routine returning nan; grid extended to
+  [-0.10, +0.16] and the interval closes at +0.094.
+- Prior-art scope recorded in RESULTS: running-H0/evolving-H0 fits are
+  an active literature (Dainotti et al.; DESI-era evolving-H0 claims);
+  the geometric/photometric split with every calibration profiled and
+  the resulting "shape information is +/-0.06, significance lives in
+  anchors" statement is the contribution; the absolute-scale referee
+  (BAO+BBN H0 ~ 68.4) is prior art and cited as such, not re-derived.
+
+### Phase 12 audit (three most likely failure modes, cheapest tested)
+1. BAO pipeline/units error — TESTED: exact reproduction of the
+   published DR2 Omega_m and chi2; DV identity at 1e-12.
+2. SN pipeline drift vs Phases 1-2 — TESTED: exact reduction gate.
+3. Wishful gating — OCCURRED and was caught by the data (dchi2 0.2 vs
+   asserted > 4); rewritten as characterization, lesson logged.
+
 ## Phase 11 — the retrodiction theorem and the recombination squeeze
 - Prior-art search FIRST (2026-07-20, snippets only, full texts still
   proxy-blocked): Zwane-Afshordi-Sorkin 1703.06265 did confront seeded

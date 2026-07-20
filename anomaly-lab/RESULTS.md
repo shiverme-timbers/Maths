@@ -848,6 +848,87 @@ model-favorable number lead.
 
 ---
 
+## Phase 12 — The glide referee: geometry vs photometry with DESI DR2 — **publication-grade** (measurement), interpretation scoped
+
+**Plain language.** Phase 2a ended in a deadlock: the supernovae cannot
+referee the glide-vs-offset reading of the Hubble tension because the
+verdict is hostage to the assumed Ω_m. This phase summons the referee:
+DESI DR2 BAO — 13 pure-geometry measurements (0.295 ≤ z ≤ 2.33, official
+Cobaya-release files, full block covariance) that carry no photometric
+calibration at all. Any H0(z) glide then splits into two distinct
+claims: a **geometric** glide α_g (the expansion history itself is
+deformed, H(z) = H0·E_ΛCDM·(1+z)^(−α_g) — BAO must see it) and a
+**photometric** drift α_p (SN standardization drifts — BAO is blind to
+it by construction). Everything stays exactly linear-Gaussian: SN
+nuisances (offset, α_p) GLS-profiled with the full Pantheon+ covariance
+— the α_g = 0 member reduces *exactly* to the Phase 1 glide fit
+(regression-gated at 10⁻⁶) — and the BAO normalization s = c/(H0 r_d)
+is profiled analytically (exactness gated against brute force). No
+absolute calibration (M_B, r_d, CMB) enters anywhere: this is the
+referee that *shape alone* can provide. (`src/phase12.py`, gates
+`tests/test_phase12.py` 7/7, figure `figures/glide_referee.png`, table
+`figures/glide_referee.csv`.)
+
+**Pipeline validation.** BAO alone at α_g = 0 reproduces the published
+DESI DR2 flat-ΛCDM result exactly: **Ω_m = 0.2975 [0.2890, 0.3062]**
+vs published 0.2975 ± 0.0086, χ² = 10.3/11 dof (gated).
+
+**The verdict: the referee cannot referee — and says so precisely.**
+
+> **α_g = +0.036 [−0.027, +0.094]** (joint, Ω_m and all calibrations
+> profiled). The reconciling glide α_g = 0.0122 sits at **0.4σ** from
+> the best fit; α_g = 0 at ~0.6σ. Ω_m = 0.328 [0.277, 0.383].
+
+The (Ω_m, α_g) plane is one long degeneracy ridge (figure, left):
+σ(α_g) ≈ 0.06 — five times the reconciling value. **No existing
+calibration-free late-time data can distinguish a geometric glide, a
+photometric drift, or a rigid offset as the carrier of the Hubble
+tension.** Corollary for the active "running-H0 / evolving-H0"
+literature (Dainotti-type fits; 2025–26 claims of evolving-H0 evidence
+at up to ~6σ): whatever significance those analyses report necessarily
+flows through *absolute anchors* (CMB distance priors, BBN r_d, or the
+SH0ES M_B), never from the late-time expansion shape itself — the shape
+information, with every calibration honestly profiled, is the ±0.06
+above.
+
+**The lean, reported faithfully.** The joint fit mildly prefers a
+*positive* geometric glide, and in the all-geometric variant (α_p ≡ 0,
+the reading the running-H0 literature implicitly adopts) the preference
+sharpens: **α_g = +0.066 [+0.020, +0.110]**, with α_g = 0 disfavored by
+Δχ² ≈ 2.6 (~1.6σ). This is not a Hubble-tension signal: it is DESI's
+known dynamical-dark-energy preference (equivalently the Ω_m mismatch,
+SN 0.334 vs BAO 0.2975) wearing the glide costume — our deformation
+E²(1+z)^(−2α_g) is a one-parameter stand-in for thawing dark energy.
+The glide lens makes the identification explicit: *"H0 evolves"* and
+*"w evolves"* are, at shape level, the same late-time statement.
+
+**What would referee for real** (stated, not done): the absolute BAO
+scale. With r_d calibrated by BBN alone, BAO reads off H0 ≈ 68.4 at
+z_eff ~ 0.5–2 (prior art: the inverse distance ladder; also the
+"uncorrelated H0(z) from DESI" analyses) — already at the Planck value,
+which a purely late-time geometric glide from 73.4 cannot accommodate.
+The offset/photometric reading of the tension therefore stays the
+economical one, but by *shape alone* — the only calibration-free test —
+the question is now measured to be open at ±0.06.
+
+**Caveats.** The glide deformation is one specific one-parameter shape
+(its w-like character quantified above); zHD peculiar-velocity
+corrections inherited as in Phase 1; BAO treated with the released
+Gaussian likelihood (exact for DR2's stated precision); no growth-rate
+or full-shape information used — this is distances only, deliberately.
+
+**Audit** (three ways wrong, cheapest tested): (i) BAO pipeline error —
+TESTED: exact reproduction of the published DR2 Ω_m and χ², plus the
+DV = (z·DM²·DH)^(1/3) identity at 10⁻¹²; (ii) SN pipeline drift —
+TESTED: exact reduction to the Phase 1 glide fit at α_g = 0 (χ² to
+10⁻⁶, α to 10⁻⁹); (iii) gating on expectations — a real instance
+OCCURRED: the first draft of the headline gate *assumed* the
+reconciling glide would be excluded, and the data refused (Δχ² = 0.2,
+not > 4); the gate was rewritten as characterization, and the lesson —
+never encode the hoped-for verdict as a pass condition — is logged.
+
+---
+
 ## Overall verdict
 
 - The Hubble tension is a **rigid offset** over the supernova range, but
@@ -903,6 +984,15 @@ model-favorable number lead.
   (closed-form best case ~10⁻⁶ before θ_*, at the literature's own
   μ ≈ 0.1; median acoustic shift of SN passers 227σ_Planck). The
   coincidence-problem solver ends as a ≲10⁻⁶ coincidence (Phase 11).
+- The referee arrived and measured its own limits: adding all of DESI
+  DR2 geometry (validated by exact reproduction of the published Ω_m),
+  the calibration-free late-time shape constrains the geometric glide
+  only to α_g = +0.036 ± 0.06 — the reconciling value is at 0.4σ, zero
+  at 0.6σ. No calibration-free late-time data can currently attribute
+  the Hubble tension to geometry vs photometry vs offset; published
+  running-H0 significances live in their anchors. The mild positive
+  lean (α_g ≈ 0.066 ± 0.023 if all-geometric) is DESI's dynamical-dark-
+  energy preference in glide costume, made explicit (Phase 12).
 - What is immutable in all of this is audited in `docs/immutability.md`:
   the symmetry cancellations (proved, bit-exact in IEEE arithmetic) sit
   above the data-facing numbers, which ride on declared conventions —

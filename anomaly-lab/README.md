@@ -18,7 +18,10 @@ in Phase 9; the closed-form solution of light-cone Model 1
 (`docs/lightcone_model1.md`) in Phase 10; and the retrodiction theorem
 (conditioned on today, the model's mean history IS ΛCDM) plus the
 recombination squeeze (best case ~10⁻⁶ before the acoustic-scale test)
-in Phase 11 (`docs/recombination_squeeze.md`).
+in Phase 11 (`docs/recombination_squeeze.md`); and the glide referee —
+DESI DR2 BAO + Pantheon+ measuring the geometric Hubble-tension glide
+to α_g = +0.036 ± 0.06 (shape alone cannot attribute the tension;
+running-H0 significances live in their anchors) in Phase 12.
 
 Layout: `src/` analysis code, `tests/` regression gates,
 `figures/` generated tables + plots, `data/` raw data (fetched, not

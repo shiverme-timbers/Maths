@@ -10,8 +10,14 @@ data:
 	  "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/main/Pantheon%2B_Data/4_DISTANCES_AND_COVAR/Pantheon%2BSH0ES.dat"
 	curl -sSL --retry 3 -o data/PantheonPlusSH0ES_STATSYS.cov \
 	  "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/main/Pantheon%2B_Data/4_DISTANCES_AND_COVAR/Pantheon%2BSH0ES_STAT%2BSYS.cov"
+	curl -sSL --retry 3 -o data/desi_dr2_bao_mean.txt \
+	  "https://raw.githubusercontent.com/CobayaSampler/bao_data/master/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_mean.txt"
+	curl -sSL --retry 3 -o data/desi_dr2_bao_cov.txt \
+	  "https://raw.githubusercontent.com/CobayaSampler/bao_data/master/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_cov.txt"
 	@test $$(wc -c < data/PantheonPlusSH0ES.dat) -eq 579283 || (echo "DAT byte count mismatch" && exit 1)
 	@test $$(wc -c < data/PantheonPlusSH0ES_STATSYS.cov) -eq 33284960 || (echo "COV byte count mismatch" && exit 1)
+	@test $$(wc -c < data/desi_dr2_bao_mean.txt) -eq 472 || (echo "BAO mean byte count mismatch" && exit 1)
+	@test $$(wc -c < data/desi_dr2_bao_cov.txt) -eq 2547 || (echo "BAO cov byte count mismatch" && exit 1)
 	@echo "data verified"
 
 test:
@@ -50,7 +56,10 @@ phase10:
 phase11:
 	$(PY) src/phase11.py
 
-figures: phase1 phase2 phase3 phase4 phase5 phase6 phase7 phase8 phase9 phase10 phase11
+phase12:
+	$(PY) src/phase12.py
+
+figures: phase1 phase2 phase3 phase4 phase5 phase6 phase7 phase8 phase9 phase10 phase11 phase12
 
 clean:
 	rm -rf figures/*.png figures/*.csv
