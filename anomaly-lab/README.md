@@ -21,7 +21,14 @@ recombination squeeze (best case ~10⁻⁶ before the acoustic-scale test)
 in Phase 11 (`docs/recombination_squeeze.md`); and the glide referee —
 DESI DR2 BAO + Pantheon+ measuring the geometric Hubble-tension glide
 to α_g = +0.036 ± 0.06 (shape alone cannot attribute the tension;
-running-H0 significances live in their anchors) in Phase 12.
+running-H0 significances live in their anchors) in Phase 12; and the
+full anchor ladder in Phase 13 — without the CMB a late-time glide
+fully carries the Hubble tension (α_g = 0.050, Δχ² = 14), with the CMB
+the escape closes (residual 3.8σ; the reconciling value dead at 14σ),
+while the complete ladder prefers a small positive glide
+α_g = +0.018 ± 0.006 (Δχ² = 7.5) — DESI's dynamical-dark-energy signal
+compressed into one number, and provably not the same thing as the
+Hubble tension.
 
 Layout: `src/` analysis code, `tests/` regression gates,
 `figures/` generated tables + plots, `data/` raw data (fetched, not

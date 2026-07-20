@@ -929,6 +929,80 @@ never encode the hoped-for verdict as a pass condition — is logged.
 
 ---
 
+## Phase 13 — The anchors weigh in: the full ladder under glide freedom — **publication-grade** (pipeline gated end-to-end), imports scoped
+
+**Plain language.** Phase 12 showed shape data alone permit any glide up
+to |α_g| ~ 0.06. But the ladder has three *absolute* anchors: SH0ES
+(H(z≈0) = 73.04 ± 1.04), BAO+BBN (rulers of known length r_d at
+z = 0.3–2.3, with ω_b from BBN: 0.02218 ± 0.00055, Schöneberg 2024),
+and the CMB acoustic scale (Planck 2018 distance priors R, l_A, ω_b —
+Chen–Huang–Wang 2019). This phase fits all of it simultaneously under
+the late-time glide H(z) = 100h·E_ΛCDM·(1+z)^(−α_g) for z ≤ 3 (early
+universe standard; sound horizons by direct integration, r_d calibrated
+to Planck's 147.09 Mpc and *tested* by the DESI+BBN control, r_*
+calibrated by closure so the priors peak at the Planck ΛCDM point
+through this exact pipeline — gate: χ²_CMB(Planck point) = 0.07).
+(`src/phase13.py`, gates `tests/test_phase13.py` 6/6, figure
+`figures/anchor_ladder.png`, csv `figures/anchor_ladder.csv`.)
+
+**Control** (ΛCDM, everything except SH0ES): Ω_m = 0.300, H0 = 68.45 —
+between Planck (67.36) and DESI DR2+BBN (68.5), as it must be. SH0ES
+tension: **4.4σ**.
+
+**Result A — without the CMB, the glide really does carry the tension.**
+SH0ES + BAO/BBN + both shapes: **α_g = 0.050 [0.037, 0.062]**, best-fit
+H0(z=0) = 73.0, χ² relief **14.0** over ΛCDM. This is the quantitative
+engine of every "evolving H0 resolves the Hubble tension" claim in the
+current literature: with r_d standard and the CMB not looking, a ~5%
+late-time drift in the expansion rate reconciles the local and
+intermediate anchors *completely*.
+
+**Result B — the CMB closes the escape.** Adding the acoustic-scale
+priors: the anchor-reconciling α_g ≈ 0.105 (what SH0ES↔BAO+BBN alone
+would need) is excluded at **Δχ² = 210 (~14σ)**; with maximal glide
+freedom the everything-but-SH0ES prediction only rises 68.45 → 69.05,
+leaving a **residual 3.8σ tension** (from 4.4σ). A late-time geometric
+drift buys 0.6 of the 4.6 km/s/Mpc gap and no more. The Hubble tension
+is not a late-time expansion-history effect — now shown *within* the
+glide freedom the shape data allow, not by assuming ΛCDM.
+
+**Result C — what the full ladder actually prefers, reported
+faithfully.** The complete fit does *not* sit at ΛCDM: it prefers
+**α_g = +0.018 [+0.011, +0.023]**, with Δχ²(α_g = 0) = **7.5 (2.7σ)**
+including SH0ES, and Δχ²(0) ≈ 3.4 (1.9σ) without it. One parameter,
+Δχ² = 7.5 — fully consistent with (and a compressed restatement of)
+DESI DR2's dynamical-dark-energy preference; in glide language the data
+want the late-time expansion ~1.5% slower than ΛCDM at z ~ 1.5 with the
+matter density near 0.293. The glide lens adds the sharp version of the
+attribution question: this preference and the Hubble tension are
+*different phenomena* — the glide the data like (0.018) is eight times
+too small to carry the tension (0.105 needed), and the tension survives
+it at 3.8σ.
+
+**Caveats.** One-parameter deformation (a w0wa-like reconstruction
+would shift details, not the anchor logic); distance priors assume
+standard pre-recombination physics (as does the entire "late-time"
+framing — early-universe resolutions are a different axis, untested
+here); SH0ES enters as a Gaussian on H0 (its SN-chain covariance with
+Pantheon+ is upstream of MU_SH0ES and not double-counted, but not
+jointly modeled either); imports (BBN ω_b, distance-prior vector,
+SH0ES value) are pinned in LOG.md with sources; grids: h step 5×10⁻⁴
+after a scalloping artifact was caught (LOG).
+
+**Audit** (three ways wrong, cheapest tested): (i) early-universe
+pipeline error — TESTED: closure gate χ²_CMB = 0.07 at the Planck
+point, r_d cross-checked against the Aubourg formula (0.1%), table
+approximation vs exact integration < 2×10⁻⁴, and the ΛCDM control
+landing between Planck and DESI; (ii) an h-units mismatch between the
+low and high distance legs — OCCURRED during development (D_M wrong by
+h^(−0.7), driving the fit to grid corners), caught immediately by the
+Planck-point closure check, fixed, and the closure gate now guards it;
+(iii) inner-grid scalloping faking narrow α_g intervals — OCCURRED
+(h step 0.002), caught by profile-shape inspection, fixed (step 5×10⁻⁴)
+and documented.
+
+---
+
 ## Overall verdict
 
 - The Hubble tension is a **rigid offset** over the supernova range, but

@@ -388,6 +388,54 @@
   (comoving); Phase 6c scope note updated via docs/prior_art.md and
   docs/lightcone_model1.md.
 
+## Phase 13 — the anchor ladder
+- Imports pinned by search 2026-07-20 (full texts proxy-blocked;
+  values cross-confirmed across snippets): Aubourg+15 r_d formula
+  (55.154, exponents 0.25351/0.12807, nu term -72.3(..+0.0006)^2, rms
+  0.05% vs Planck chains); BBN omega_b = 0.02218 +/- 0.00055
+  (Schoeneberg 2024, the DESI DR2 choice); Planck 2018 distance priors
+  R = 1.750235 +/- 0.00464, l_A = 301.4707 +/- 0.090, omega_b =
+  0.02235976 +/- 0.00015, corr (0.46, -0.66, -0.33) (Chen-Huang-Wang
+  2019 LCDM column; sigmas cross-checked against the 1912.04921
+  recomputation R = 1.7477 +/- 0.0041, l_A = 301.74 +/- 0.08);
+  SH0ES 73.04 +/- 1.04 (Riess+2022 baseline).
+- Sound horizons by direct integration (log grid to 1e8) with
+  Hu-Sugiyama z_* and EH98 z_d; the EH98 z_d convention (1021 at ref,
+  vs CAMB's ~1060) is absorbed by calibration: r_d scaled to 147.09 at
+  the reference and then TESTED by the DESI+BBN control; r_* scaled by
+  CLOSURE so that this pipeline's own D_M(z_*) at the Planck reference
+  reproduces l_A exactly (gate: chi2_CMB(Planck point) = 0.07; R lands
+  at 0.1 sigma untouched).
+- Late-time-only glide: deformation active at z <= z_t = 3 (all data),
+  standard above; early universe unmodified. D_M(z_*) = low leg
+  (E-units, /h) + tabulated high leg (H/100 units, h-free) F(om_h2,ob)
+  + ol_h2 * G(om_h2) (first-order DE correction, checked < 2e-4).
+- BUG CAUGHT (units): first run scaled the high leg by 1/h as well ->
+  D_M wrong by ~h^-0.7, fits driven to grid corners (Om=0.38, H0=80).
+  Exposed within minutes by the Planck-point closure check — which is
+  precisely why the closure gate exists and is now permanent.
+- ARTIFACT CAUGHT (scalloping): h-grid step 0.002 made the profiled
+  chi2(alpha_g) sawtoothed, faking intervals like [0.0176, 0.0210]
+  around a 2.7-sigma bump. Diagnosed by printing the profile (visibly
+  non-parabolic), fixed with step 5e-4. Lesson: profiled-out grids must
+  be finer than the curvature scale of the statistic they feed.
+- Inner profiling (h, omega_b) by dense grids; (Omega_m, alpha_g) outer
+  grid; SN nuisances profiled per (Omega_m, alpha_g) as in Phase 12.
+- Branches reported: control (LCDM, no SH0ES), A (no CMB), B (full),
+  C (full, no SH0ES). Characterization gates pin: control lands
+  between Planck and DESI; A relief > 8 at alpha_g in [0.03, 0.07];
+  B excludes 0.105 by > 100 and prefers alpha_g in [0.008, 0.028] with
+  dchi2(0) in [3, 14].
+
+### Phase 13 audit (three most likely failure modes, cheapest tested)
+1. Early-universe pipeline error — TESTED: closure gate at the Planck
+   point (0.07), Aubourg cross-check (0.1%), table-vs-exact (< 2e-4),
+   LCDM control between Planck and DESI.
+2. h-units mismatch between distance legs — OCCURRED, caught by the
+   closure check, gated permanently.
+3. Inner-grid scalloping — OCCURRED, caught by profile inspection,
+   fixed and documented above.
+
 ## Phase 12 — the glide referee (SN + DESI DR2 BAO)
 - Data: official Cobaya-release DESI DR2 BAO files (13 measurements,
   block covariance) fetched from CobayaSampler/bao_data@master and
