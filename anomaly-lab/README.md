@@ -28,7 +28,12 @@ the escape closes (residual 3.8σ; the reconciling value dead at 14σ),
 while the complete ladder prefers a small positive glide
 α_g = +0.018 ± 0.006 (Δχ² = 7.5) — DESI's dynamical-dark-energy signal
 compressed into one number, and provably not the same thing as the
-Hubble tension.
+Hubble tension. Phase 14 audits who owns that preference: no single
+BAO tracer (Lyα actually opposes it), most of it is the local anchor
+leaking in (tension-free core: 1.9σ), and the supernovae contribute
+exactly nothing once photometric standardization drift is allowed —
+their role in dynamical-dark-energy evidence is conditional on
+assuming no drift.
 
 Layout: `src/` analysis code, `tests/` regression gates,
 `figures/` generated tables + plots, `data/` raw data (fetched, not

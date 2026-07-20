@@ -1003,6 +1003,76 @@ and documented.
 
 ---
 
+## Phase 14 — Who owns the dynamical-dark-energy preference? — **publication-grade** (audit), claims scoped
+
+**Plain language.** Phase 13's full ladder prefers a late-time glide
+over ΛCDM by Δχ² = 7.5. Before believing that as physics, audit who
+owns it: refit with whole sectors removed, then jackknife the 7 DESI
+tracers and the 20 Pantheon+ surveys. All on one fixed audit grid
+(reference on the same grid: α_g = +0.014, Δχ²(0) = 7.13).
+(`src/phase14.py`, gates `tests/test_phase14.py` 4/4, figure
+`figures/signal_ownership.png`, csv `figures/signal_ownership.csv`.)
+
+**Finding 1 — the supernovae contribute *nothing*, and that is a
+theorem about drift freedom, not a data property.** With the
+photometric drift α_p profiled, the SN χ² varies by **0.14** across the
+entire audit grid (0.009 along α_g at fixed Ω_m); freeze α_p ≡ 0 and
+the same data carry **14.0**. Dropping any of the 20 surveys — or the
+whole Pantheon+ sample — changes the DE preference by less than 0.01.
+**In this ladder, the supernova contribution to dynamical-dark-energy
+evidence is entirely conditional on assuming zero standardization
+drift with redshift.** (Scope: exact for the glide direction, whose μ
+projection is precisely the tilt the nuisance absorbs; standard w0wa
+analyses retain some residual SN shape information beyond the tilt, but
+their Ω_m leverage — the load-bearing part — is what the drift nuisance
+destroys, cf. Phase 2a. The SN-evolution-vs-dark-energy degeneracy is
+an old debate; the quantification inside a full anchored ladder is the
+contribution here.)
+
+**Finding 2 — the anchors, not the shapes, carry most of the
+preference.** Sector ablation: no SH0ES → Δχ²(0) = **1.86** (from
+7.13); no BBN → 6.64; no CMB → 12.1 (at the grid edge — this is
+Phase 13's branch A, where the glide eats the tension instead). Most of
+the full-ladder preference is the Hubble tension leaking into the α_g
+direction; the tension-free geometric preference (BAO × CMB) is
+**1.9σ**, not 2.7σ.
+
+**Finding 3 — no single BAO tracer owns the signal, and Lyman-α
+opposes it.** Dropping each tracer leaves Δχ²(0) between 6.8 and 12.0 —
+never below 6.8, so no one tracer is the source (the good sign for
+physics). The structure is informative: dropping **Lya z=2.33** *raises*
+the preference to 11.96 (+4.8) and moves α̂_g to 0.026 — the deepest
+point is the strongest ΛCDM ally; BGS and LRG1 also dilute (+1.7,
++2.3). The preference lives in the mid-redshift tracers collectively
+(z ≈ 0.7–1.5), which is where DESI's w0va pull is known to live.
+
+**Verdict of the audit.** The dynamical-dark-energy signal, compressed
+to one parameter and audited: robust to any single-unit removal;
+carried by mid-z BAO geometry against the CMB; opposed by Lya;
+amplified ~2× by the Hubble tension when the local anchor is included;
+and carrying zero supernova weight once standardization drift is
+allowed. A 1.9σ tension-free core is real but modest — the empirical
+stakes are exactly the incoming data at the two dilution points (more
+Lya, and DESI's own low-z), plus any independent limit on photometric
+drift (which would re-arm the supernovae).
+
+**Caveats.** One-parameter compression (per Phase 13); audit grid
+coarser than the headline grid (α_g step 0.002, capped at 0.032 —
+the no-CMB row saturates it, as labeled); jackknife covariance
+submatrices exact (no re-standardization of the dropped surveys, same
+as Phase 2b).
+
+**Audit** (three ways wrong, cheapest tested): (i) jackknife wiring
+error masquerading as "SN inert" — TESTED directly: the α_p ≡ 0
+variant on the same wiring carries Δχ² = 14 (gate pins the ratio
+> 20×), so the flatness is physics (perfect tilt degeneracy), not dead
+code; (ii) tracer-block bookkeeping — gated (blocks partition the 13
+rows exactly); (iii) reference drift between grids — reference
+recomputed on the audit grid itself and pinned against the Phase 13
+characterization ranges.
+
+---
+
 ## Overall verdict
 
 - The Hubble tension is a **rigid offset** over the supernova range, but

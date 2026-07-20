@@ -388,6 +388,35 @@
   (comoving); Phase 6c scope note updated via docs/prior_art.md and
   docs/lightcone_model1.md.
 
+## Phase 14 — signal ownership audit
+- One fixed audit grid (Om [0.28, 0.34] x 13, alpha_g [0, 0.032] x 17)
+  for every drop; the all-data reference is recomputed on that grid
+  (alpha_g = +0.014, dchi2(0) = 7.13 vs 7.5 on the finer Phase 13
+  grid) so shifts are apples-to-apples. The no-CMB ablation saturates
+  the alpha_g cap by construction (it is Phase 13 branch A) — labeled,
+  not extended, since only its ownership role matters here.
+- AnchorFit reused with .bao / .snp swapped per drop (tables are
+  data-independent and built once). SN jackknife: covariance
+  submatrices via np.ix_, one Cholesky per survey.
+- KEY CHECK before believing "SN inert": the same wiring with
+  alpha_p frozen carries dchi2 span 14.0 across the audit grid (vs
+  0.14 with drift freedom; 0.009 along alpha_g at fixed Om). The
+  flatness is the exact tilt degeneracy (the glide's mu-projection IS
+  the drift shape), not dead code. Gate pins the >20x ratio.
+- Prior-art scope for Finding 1: SN magnitude-evolution vs dark-energy
+  degeneracy is an old debate (Tinsley-era through current
+  Pantheon+/DES-SN5YR calibration disputes); the contribution is the
+  exact quantification inside a fully anchored ladder, and the scoped
+  statement that drift freedom specifically destroys the Omega_m
+  leverage (Phase 2a) through which SN power w0wa-type fits.
+
+### Phase 14 audit (three most likely failure modes, cheapest tested)
+1. "SN inert" from a wiring bug — TESTED: alpha_p-frozen contrast on
+   identical wiring (ratio gate > 20x).
+2. Tracer-block indexing — TESTED: blocks partition rows 0-12 exactly.
+3. Cross-grid reference drift — handled: reference on the audit grid
+   itself, pinned to the Phase 13 characterization window.
+
 ## Phase 13 — the anchor ladder
 - Imports pinned by search 2026-07-20 (full texts proxy-blocked;
   values cross-confirmed across snippets): Aubourg+15 r_d formula
